@@ -6,7 +6,7 @@ PHP · Laravel · Vue.js · TypeScript
 
 [Portfolio](https://aquifunciona.dev.br) · [LinkedIn](https://www.linkedin.com/in/ssampaior) · [Email](mailto:raabesmps@gmail.com) · [Português](#versão-em-português)
 
-Available for remote roles.
+Available for remote roles. English (C2) · Portuguese (native).
 
 ## About me
 
@@ -46,7 +46,7 @@ An interactive fantasy map with spoiler-safe navigation, cartography, rendering 
 
 `Vue.js` `TypeScript` `Leaflet` `Python`
 
-[Live demo](https://demo-erilea.aquifunciona.dev.br) · [Source code](https://github.com/raabesmps/erilea-map)
+[Live demo](https://demo-erilea.aquifunciona.dev.br) · [Source code](https://github.com/raabesmps/erilea-map) · [Devlog](https://erilea.aquifunciona.dev.br)
 
 ### Divino
 
@@ -89,7 +89,7 @@ A personal multi-agent orchestrator with scheduled runs, history, cost monitorin
 Backend, arquitetura de software e integrações.<br>
 PHP · Laravel · Vue.js · TypeScript
 
-Disponível para vagas remotas.
+Disponível para vagas remotas. Inglês (C2) · Português (nativo).
 
 ### Sobre mim
 
@@ -109,7 +109,7 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 
 - [Mês Certo](https://mes-certo.aquifunciona.dev.br): plugin de planejamento de viagens orientado por dados, com melhor mês, atrações, mapa e roteiro. PHP, WordPress, React e PHPUnit. [Vitrine](https://github.com/raabesmps/mes-certo)
 - [Howler](https://howler.aquifunciona.dev.br): mensagens de voz efêmeras por links de uso único, com tratamento de concorrência, tokens e integração de voz por IA. Projeto de fã. Laravel, Vue.js, TypeScript e PostgreSQL. [Código](https://github.com/raabesmps/howler)
-- [Mapa de Erilea](https://demo-erilea.aquifunciona.dev.br): mapa interativo de fantasia com navegação sem spoilers, cartografia, renderização e testes automatizados. Projeto de fã. Vue.js, TypeScript, Leaflet e Python. [Código](https://github.com/raabesmps/erilea-map)
+- [Mapa de Erilea](https://demo-erilea.aquifunciona.dev.br): mapa interativo de fantasia com navegação sem spoilers, cartografia, renderização e testes automatizados. Projeto de fã. Vue.js, TypeScript, Leaflet e Python. [Código](https://github.com/raabesmps/erilea-map) · [Diário](https://erilea.aquifunciona.dev.br)
 - Divino: orquestrador pessoal multiagente com execução agendada, histórico, monitoramento de custos, fallback e aprovação humana.
 
 ### Biblioteca técnica
