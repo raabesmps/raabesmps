@@ -34,3 +34,8 @@ test('reports a broken anchor and unequal links', () => {
   const errors = validate(`[x](#nope) [y](https://example.com)${pt}`)
   assert.equal(errors.length, 2)
 })
+
+test('the banner follows the colour scheme and keeps a light fallback', () => {
+  assert.match(readme, /<source media="\(prefers-color-scheme: dark\)" srcset="assets\/banners\/hero-dark\.webp">/)
+  assert.match(readme, /<img src="assets\/banners\/hero-light\.webp"[^>]+alt="Raabe Sampaio/)
+})

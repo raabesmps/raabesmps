@@ -20,22 +20,17 @@ Approved illustrations keep their own colours. Do not recolour them.
 - No remote images or rendering services.
 - Budget (provisional until the real art exists): 500 KB per asset, 2 MB total.
 
+## Banner
+
+Split from the approved dual composition without redrawing: `hero-dark.webp` (2048×386) and `hero-light.webp` (2048×380), WebP quality 90. The README picks one with `prefers-color-scheme`; light is the fallback.
+
+The art direction board is a composition reference only: its texts and tags are not a source of facts.
+
 ## Pending art
 
 | Slot | File | Note |
 | --- | --- | --- |
-| Banner, dark | `assets/banners/hero-dark.webp` | night, lamp on, Rodolfo sleeping |
-| Banner, light | `assets/banners/hero-light.webp` | morning, Rodolfo stretching |
 | Project covers | `assets/projects/` | four books |
 | Rodolfo | `assets/rodolfo/` | curious, sleeping by books, sitting |
-
-Banner markup, to be placed above the title once both files exist:
-
-```html
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banners/hero-dark.webp">
-  <img src="assets/banners/hero-light.webp" width="100%" alt="Illustration of Raabe's study in the morning, with Rodolfo the cat stretching">
-</picture>
-```
 
 Animation support and reduced motion on GitHub have not been verified yet; nothing is animated.

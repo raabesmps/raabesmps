@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banners/hero-dark.webp">
+  <img src="assets/banners/hero-light.webp" width="100%" alt="Raabe Sampaio, Full Stack Developer. Illustration of a study with a monitor, books, a map of Erilea and Rodolfo the cat.">
+</picture>
+
 # Raabe Sampaio
 
 **Full Stack Developer**<br>
@@ -6,7 +11,7 @@ PHP · Laravel · Vue.js · TypeScript
 
 [Portfolio](https://aquifunciona.dev.br) · [LinkedIn](https://www.linkedin.com/in/ssampaior) · [Email](mailto:raabesmps@gmail.com) · [Português](#versão-em-português)
 
-Available for remote roles. English (C2) · Portuguese (native).
+Available for remote roles. English (C2) · Portuguese (native) · Spanish (intermediate).
 
 ## About me
 
@@ -34,7 +39,7 @@ A data-driven travel planning plugin: best month to go, attractions, map and iti
 
 ### Howler
 
-Ephemeral voice messages through single-use links, handling concurrency, tokens and an AI voice integration. Fan project.
+Ephemeral voice messages through single-use links, handling concurrency, tokens and AI integrations.
 
 `Laravel` `Vue.js` `TypeScript` `PostgreSQL`
 
@@ -42,7 +47,7 @@ Ephemeral voice messages through single-use links, handling concurrency, tokens 
 
 ### Erilea Map
 
-An interactive fantasy map with spoiler-safe navigation, cartography, rendering and automated tests. Fan project.
+An interactive fantasy map with navigation designed to avoid spoilers, cartography, rendering and automated tests.
 
 `Vue.js` `TypeScript` `Leaflet` `Python`
 
@@ -51,6 +56,8 @@ An interactive fantasy map with spoiler-safe navigation, cartography, rendering 
 ### Divino
 
 A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval.
+
+`HTML` `JavaScript`
 
 ## The Technical Library
 
@@ -89,13 +96,13 @@ A personal multi-agent orchestrator with scheduled runs, history, cost monitorin
 Backend, arquitetura de software e integrações.<br>
 PHP · Laravel · Vue.js · TypeScript
 
-Disponível para vagas remotas. Inglês (C2) · Português (nativo).
+Disponível para vagas remotas. Inglês (C2) · Português (nativo) · Espanhol (intermediário).
 
 ### Sobre mim
 
-Tenho quase 10 anos de experiência em desenvolvimento de software, com passagem por pagamentos, turismo, redes sociais e inteligência artificial.
+Desenvolvo software há quase 10 anos, atuando em projetos de pagamentos, turismo, redes sociais e inteligência artificial.
 
-Nas horas vagas, leio fantasia, escrevo, invento projetos e transformo mapas fictícios em experiências interativas.
+Nas horas vagas, leio fantasia, escrevo, crio projetos autorais e transformo mapas fictícios em experiências interativas.
 
 Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby que não envolva código.
 
@@ -108,9 +115,9 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 ### Projetos selecionados — A estante da desenvolvedora
 
 - [Mês Certo](https://mes-certo.aquifunciona.dev.br): plugin de planejamento de viagens orientado por dados, com melhor mês, atrações, mapa e roteiro. PHP, WordPress, React e PHPUnit. [Vitrine](https://github.com/raabesmps/mes-certo)
-- [Howler](https://howler.aquifunciona.dev.br): mensagens de voz efêmeras por links de uso único, com tratamento de concorrência, tokens e integração de voz por IA. Projeto de fã. Laravel, Vue.js, TypeScript e PostgreSQL. [Código](https://github.com/raabesmps/howler)
-- [Mapa de Erilea](https://demo-erilea.aquifunciona.dev.br): mapa interativo de fantasia com navegação sem spoilers, cartografia, renderização e testes automatizados. Projeto de fã. Vue.js, TypeScript, Leaflet e Python. [Código](https://github.com/raabesmps/erilea-map) · [Diário](https://erilea.aquifunciona.dev.br)
-- Divino: orquestrador pessoal multiagente com execução agendada, histórico, monitoramento de custos, fallback e aprovação humana.
+- [Howler](https://howler.aquifunciona.dev.br): mensagens de voz efêmeras por links de uso único, com tratamento de concorrência, tokens e integrações de IA. Laravel, Vue.js, TypeScript e PostgreSQL. [Código](https://github.com/raabesmps/howler)
+- [Mapa de Erilea](https://demo-erilea.aquifunciona.dev.br): mapa interativo de fantasia com navegação pensada para evitar spoilers, cartografia, renderização e testes automatizados. Vue.js, TypeScript, Leaflet e Python. [Código](https://github.com/raabesmps/erilea-map) · [Diário](https://erilea.aquifunciona.dev.br)
+- Divino: orquestrador pessoal multiagente com execução agendada, histórico, monitoramento de custos, fallback e aprovação humana. HTML e JavaScript.
 
 ### Biblioteca técnica
 
