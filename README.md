@@ -57,7 +57,7 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 
 ## Selected projects — The Developer's Bookshelf
 
-<a href="https://mes-certo.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/mes-certo.webp 2x"><img src="assets/projects/mes-certo.webp" srcset="assets/projects/mes-certo.webp 3x" align="left" alt="Mês Certo, illustrated book cover"></picture></a>
+<a href="https://mes-certo.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/mes-certo.webp 2x"><source media="(min-width: 601px)" srcset="assets/projects/mes-certo.webp 3x"><img src="assets/projects/mes-certo.webp" align="left" alt="Mês Certo, illustrated book cover"></picture></a>
 
 ### Mês Certo
 
@@ -71,7 +71,7 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 </details>
 <br clear="all">
 
-<a href="https://howler.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/howler.webp 2x"><img src="assets/projects/howler.webp" srcset="assets/projects/howler.webp 3x" align="right" alt="Howler, illustrated book cover"></picture></a>
+<a href="https://howler.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/howler.webp 2x"><source media="(min-width: 601px)" srcset="assets/projects/howler.webp 3x"><img src="assets/projects/howler.webp" align="right" alt="Howler, illustrated book cover"></picture></a>
 
 ### Howler
 
@@ -85,7 +85,7 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 </details>
 <br clear="all">
 
-<a href="https://demo-erilea.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/erilea.webp 2x"><img src="assets/projects/erilea.webp" srcset="assets/projects/erilea.webp 3x" align="left" alt="Erilea Map, illustrated book cover"></picture></a>
+<a href="https://demo-erilea.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/erilea.webp 2x"><source media="(min-width: 601px)" srcset="assets/projects/erilea.webp 3x"><img src="assets/projects/erilea.webp" align="left" alt="Erilea Map, illustrated book cover"></picture></a>
 
 ### Erilea Map
 
@@ -99,7 +99,7 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 </details>
 <br clear="all">
 
-<picture><source media="(max-width: 600px)" srcset="assets/responsive/divino.webp 2x"><img src="assets/projects/divino.webp" srcset="assets/projects/divino.webp 3x" align="right" alt="Divino, illustrated book cover"></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/responsive/divino.webp 2x"><source media="(min-width: 601px)" srcset="assets/projects/divino.webp 3x"><img src="assets/projects/divino.webp" align="right" alt="Divino, illustrated book cover"></picture>
 
 ### Divino
 
@@ -111,7 +111,7 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 
 ## The Technical Library
 
-<a href="#the-technical-library"><picture><source media="(max-width: 600px)" srcset="assets/responsive/books.webp 2x"><img src="assets/rodolfo/books.webp" srcset="assets/rodolfo/books.webp 1.6x" align="right" alt="Rodolfo sleeping on top of three books"></picture></a>
+<a href="#the-technical-library"><picture><source media="(max-width: 600px)" srcset="assets/responsive/books.webp 2x"><source media="(min-width: 601px)" srcset="assets/rodolfo/books.webp 1.6x"><img src="assets/rodolfo/books.webp" align="right" alt="Rodolfo sleeping on top of three books"></picture></a>
 
 **Core Technologies**
 
