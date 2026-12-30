@@ -14,7 +14,6 @@ Backend systems, software architecture and integrations.<br>
 <p align="center">
 <a href="https://aquifunciona.dev.br"><img src="../../assets/icons/portfolio.svg" width="16" height="16" alt=""> Portfolio</a> &nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/ssampaior"><img src="../../assets/icons/linkedin.svg" width="16" height="16" alt=""> LinkedIn</a> &nbsp;&nbsp;
-
 <a href="mailto:raabesmps@gmail.com"><img src="../../assets/icons/email.svg" width="16" height="16" alt=""> Email</a>
 </p>
 
@@ -129,10 +128,8 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 **Core Technologies**
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/php-dark.svg"><img src="../../assets/icons/php-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>PHP</b> &nbsp;&nbsp;
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/laravel-dark.svg"><img src="../../assets/icons/laravel-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Laravel</b><br> &nbsp;&nbsp;
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/vue-dark.svg"><img src="../../assets/icons/vue-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Vue.js</b> &nbsp;&nbsp;
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/typescript-dark.svg"><img src="../../assets/icons/typescript-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>TypeScript</b>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/php-dark.svg"><img src="../../assets/icons/php-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>PHP</b> &nbsp;&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/laravel-dark.svg"><img src="../../assets/icons/laravel-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Laravel</b><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/vue-dark.svg"><img src="../../assets/icons/vue-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Vue.js</b> &nbsp;&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/icons/typescript-dark.svg"><img src="../../assets/icons/typescript-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>TypeScript</b>
 </p>
 
 <p><img src="../../assets/icons/data.svg" width="18" height="18" align="top" alt=""> <b>Backend &amp; Data</b><br>
@@ -232,8 +229,7 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 
 <p align="center">
 <a href="https://aquifunciona.dev.br"><img src="../../assets/icons/portfolio.svg" width="16" height="16" alt=""> Portfolio</a> &nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/ssampaior"><img src="../../assets/icons/linkedin.svg" width="16" height="16" alt=""> LinkedIn</a> &nbsp;&nbsp;
-<br>
+<a href="https://www.linkedin.com/in/ssampaior"><img src="../../assets/icons/linkedin.svg" width="16" height="16" alt=""> LinkedIn</a> &nbsp;&nbsp;<br>
 <a href="mailto:raabesmps@gmail.com"><img src="../../assets/icons/email.svg" width="16" height="16" alt=""> raabesmps@gmail.com</a>
 </p>
 
