@@ -1,0 +1,17 @@
+{
+  "name": "raabesmps-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "art": "node scripts/generate-art.mjs",
+    "assets": "node scripts/generate-assets.mjs",
+    "test": "node --test",
+    "validate": "node scripts/validate-readme.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/bricolage-grotesque": "5.2.10",
+    "opentype.js": "1.3.4",
+    "sharp": "0.34.5",
+    "simple-icons": "15.22.0"
+  }
+}
