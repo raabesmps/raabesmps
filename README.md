@@ -1,24 +1,20 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banners/hero-dark.webp">
-  <img src="assets/banners/hero-light.webp" width="100%" alt="Raabe Sampaio, Full Stack Developer. Illustration of a study with a monitor, books, a map of Erilea and Rodolfo the cat.">
+  <img src="assets/banners/hero-light.webp" width="100%" alt="Raabe Sampaio, Full Stack Developer. Backend systems, software architecture and integrations. PHP, Laravel, Vue.js and TypeScript. Illustration of a study with books, a map of Erilea and Rodolfo the cat.">
 </picture>
 
-<h1 align="center">Raabe Sampaio</h1>
-
 <p align="center">
-<b>Full Stack Developer</b><br>
-Backend systems, software architecture and integrations.<br>
-<sub>PHP · Laravel · Vue.js · TypeScript</sub><br>
-<a href="https://aquifunciona.dev.br"><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""> Portfolio</a> &nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/ssampaior"><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""> LinkedIn</a> &nbsp;&nbsp;
-<a href="mailto:raabesmps@gmail.com"><img src="assets/icons/email.svg" width="16" height="16" alt=""> Email</a><br>
-<sub>Available for remote roles · <a href="#versão-em-português">Português</a></sub><br>
-<sub>English (C2) · Portuguese (native) · Spanish (intermediate)</sub>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/header/identity-dark.svg"><source media="(max-width: 600px)" srcset="assets/components/header/identity-light.svg"><img src="assets/components/header/blank.svg" alt=""></picture><br>
+<a href="https://aquifunciona.dev.br"><picture><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""></picture> Portfolio</a> &nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/ssampaior"><picture><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""></picture> LinkedIn</a> &nbsp;&nbsp;
+<a href="mailto:raabesmps@gmail.com"><picture><img src="assets/icons/email.svg" width="16" height="16" alt=""></picture> Email</a> &nbsp;&nbsp;
+<a href="#versão-em-português">Português</a><br>
+<sub>Available for remote roles · English (C2) · Portuguese (native) · Spanish (intermediate)</sub>
 </p>
 
-<p align="center"><br clear="all"><picture><img src="assets/decorations/shelf.svg" width="320" alt=""></picture></p>
-
 ## About me
+
+<picture><source media="(max-width: 600px)" srcset="assets/components/decorations/curious-narrow.svg"><img src="assets/components/decorations/curious.svg" align="right" alt="Rodolfo peeking curiously over a pile of books"></picture>
 
 I've been developing software for nearly 10 years, working across payments, travel, social media and artificial intelligence.
 
@@ -26,117 +22,70 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 
 > I have a cat, an inconvenient sense of curiosity and a hard time keeping my hobbies code-free.
 
+<br clear="all">
+
 ## Professional impact
 
-<table align="left">
-<tr>
-<td align="center">
-<picture><source media="(max-width: 380px)" srcset="assets/decorations/seal-payments-small.svg"><source media="(max-width: 600px)" srcset="assets/decorations/seal-payments-stacked.svg"><source media="(max-width: 1279px)" srcset="assets/decorations/seal-payments-medium.svg"><img src="assets/decorations/seal-payments.svg" alt=""></picture><br>
-<b>70%</b> of new purchases<br>
-via PIX and boleto.
-</td>
-</tr>
-</table>
-<table align="left">
-<tr>
-<td align="center">
-<picture><source media="(max-width: 380px)" srcset="assets/decorations/seal-scheduling-small.svg"><source media="(max-width: 600px)" srcset="assets/decorations/seal-scheduling-stacked.svg"><source media="(max-width: 1279px)" srcset="assets/decorations/seal-scheduling-medium.svg"><img src="assets/decorations/seal-scheduling.svg" alt=""></picture><br>
-<b>−60%</b> in scheduling errors due to<br>
-disconnected accounts.
-</td>
-</tr>
-</table>
-<table align="left">
-<tr>
-<td align="center">
-<picture><source media="(max-width: 380px)" srcset="assets/decorations/seal-customers-small.svg"><source media="(max-width: 600px)" srcset="assets/decorations/seal-customers-stacked.svg"><source media="(max-width: 1279px)" srcset="assets/decorations/seal-customers-medium.svg"><img src="assets/decorations/seal-customers.svg" alt=""></picture><br>
-<b>5K</b> paying<br>
-customers.
-</td>
-</tr>
-</table>
-
-<p align="center"><br clear="all"><picture><img src="assets/rodolfo/curious.webp" width="150" alt="Rodolfo peeking curiously over a pile of books"></picture><br><picture><img src="assets/decorations/ledge.svg" width="320" alt=""></picture></p>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/metrics/payments-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/metrics/payments-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/metrics/payments-dark.svg"><img src="assets/components/metrics/payments-light.svg" alt="70% of new purchases via PIX and boleto."></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/metrics/scheduling-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/metrics/scheduling-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/metrics/scheduling-dark.svg"><img src="assets/components/metrics/scheduling-light.svg" alt="−60% in scheduling errors due to disconnected accounts."></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/metrics/customers-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/metrics/customers-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/metrics/customers-dark.svg"><img src="assets/components/metrics/customers-light.svg" alt="5K paying customers."></picture>
+</p>
 
 ## Selected projects — The Developer's Bookshelf
 
-<a href="https://mes-certo.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/mes-certo.webp 2x"><source media="(min-width: 601px)" srcset="assets/responsive/mes-certo-wide.webp 3x"><img src="assets/projects/mes-certo.webp" align="left" alt="Mês Certo, illustrated book cover"></picture></a>
-
-### Mês Certo
-
-<p>A data-driven travel planning plugin: best month to go, attractions, map and itinerary.</p>
-<p><code>PHP</code> <code>WordPress</code> <code>React</code> <code>PHPUnit</code></p>
-<p><a href="https://mes-certo.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/mes-certo">Showcase repository</a></p>
-<br clear="all">
-
+<table align="left"><tr><td>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/project-cards/mes-certo-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/project-cards/mes-certo-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/project-cards/mes-certo-dark.svg"><img src="assets/components/project-cards/mes-certo-light.svg" alt="Mês Certo. A data-driven travel planning plugin: best month to go, attractions, map and itinerary. Built with PHP, WordPress, React, PHPUnit."></picture>
+<p align="center"><a href="https://mes-certo.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/mes-certo">Showcase repository</a></p>
 <details>
 <summary>View project screenshot</summary>
 <br>
-<img src="assets/screenshots/mes-certo.webp" width="100%" alt="Mês Certo showing the best months for hiking in Paraty">
+<img src="assets/screenshots/mes-certo.webp" width="360" alt="Mês Certo showing the best months for hiking in Paraty">
 </details>
-
-<a href="https://howler.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/howler.webp 2x"><source media="(min-width: 601px)" srcset="assets/responsive/howler-wide.webp 3x"><img src="assets/projects/howler.webp" align="right" alt="Howler, illustrated book cover"></picture></a>
-
-### Howler
-
-<p>Ephemeral voice messages through single-use links, handling concurrency, tokens and AI integrations.</p>
-<p><code>Laravel</code> <code>Vue.js</code> <code>TypeScript</code> <code>PostgreSQL</code></p>
-<p><a href="https://howler.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/howler">Source code</a></p>
-<br clear="all">
-
+</td></tr></table>
+<table align="left"><tr><td>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/project-cards/howler-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/project-cards/howler-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/project-cards/howler-dark.svg"><img src="assets/components/project-cards/howler-light.svg" alt="Howler. Ephemeral voice messages through single-use links, handling concurrency, tokens and AI integrations. Built with Laravel, Vue.js, TypeScript, PostgreSQL."></picture>
+<p align="center"><a href="https://howler.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/howler">Source code</a></p>
 <details>
 <summary>View project screenshot</summary>
 <br>
-<img src="assets/screenshots/howler.webp" width="100%" alt="Six Howler screens, from writing the message to the envelope burning">
+<img src="assets/screenshots/howler.webp" width="360" alt="Six Howler screens, from writing the message to the envelope burning">
 </details>
-
-<a href="https://demo-erilea.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/erilea.webp 2x"><source media="(min-width: 601px)" srcset="assets/responsive/erilea-wide.webp 3x"><img src="assets/projects/erilea.webp" align="left" alt="Erilea Map, illustrated book cover"></picture></a>
-
-### Erilea Map
-
-<p>An interactive fantasy map with navigation designed to avoid spoilers, cartography, rendering and automated tests.</p>
-<p><code>Vue.js</code> <code>TypeScript</code> <code>Leaflet</code></p>
-<p><a href="https://demo-erilea.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/erilea-map">Source code</a> · <a href="https://erilea.aquifunciona.dev.br">Devlog</a></p>
+</td></tr></table>
 <br clear="all">
 
+<table align="left"><tr><td>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/project-cards/erilea-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/project-cards/erilea-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/project-cards/erilea-dark.svg"><img src="assets/components/project-cards/erilea-light.svg" alt="Erilea Map. An interactive fantasy map with navigation designed to avoid spoilers, cartography, rendering and automated tests. Built with Vue.js, TypeScript, Leaflet."></picture>
+<p align="center"><a href="https://demo-erilea.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/erilea-map">Source code</a> · <a href="https://erilea.aquifunciona.dev.br">Devlog</a></p>
 <details>
 <summary>View project screenshot</summary>
 <br>
-<img src="assets/screenshots/erilea.webp" width="100%" alt="Erilea Map on desktop, with the book selector and journey routes">
+<img src="assets/screenshots/erilea.webp" width="360" alt="Erilea Map on desktop, with the book selector and journey routes">
 </details>
-
-<picture><source media="(max-width: 600px)" srcset="assets/responsive/divino.webp 2x"><source media="(min-width: 601px)" srcset="assets/responsive/divino-wide.webp 3x"><img src="assets/projects/divino.webp" align="right" alt="Divino, illustrated book cover"></picture>
-
-### Divino
-
-<p>A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval.</p>
-<p><code>HTML</code> <code>JavaScript</code><br clear="all"></p>
-
-<p align="center"><br clear="all"><picture><img src="assets/decorations/shelf.svg" width="320" alt=""></picture></p>
+</td></tr></table>
+<table align="left"><tr><td>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/project-cards/divino-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/project-cards/divino-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/project-cards/divino-dark.svg"><img src="assets/components/project-cards/divino-light.svg" alt="Divino. A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval. Built with HTML, JavaScript. Personal, private project."></picture>
+<p align="center">Private project<br><sub>No public demo or repository</sub></p>
+</td></tr></table>
+<br clear="all">
 
 ## The Technical Library
 
-<picture><source media="(max-width: 600px)" srcset="assets/responsive/books.webp 2x"><source media="(min-width: 601px)" srcset="assets/responsive/books-wide.webp 1.6x"><img src="assets/rodolfo/books.webp" align="left" alt="Rodolfo sleeping on top of three books"></picture>
-
-**Core Technologies**
-
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/php-dark.svg"><img src="assets/icons/php-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>PHP</b> &nbsp;&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/laravel-dark.svg"><img src="assets/icons/laravel-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Laravel</b><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/vue-dark.svg"><img src="assets/icons/vue-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Vue.js</b> &nbsp;&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/typescript-dark.svg"><img src="assets/icons/typescript-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>TypeScript</b>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/components/technical-library/library-dark-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/components/technical-library/library-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/technical-library/library-dark.svg"><img src="assets/components/technical-library/library-light.svg" alt="The Technical Library panel, with Rodolfo asleep on three books. The same list follows as text."></picture>
 </p>
 
-<p><picture><img src="assets/icons/data.svg" width="18" height="18" align="top" alt=""></picture> <b>Backend &amp; Data</b><br>
-Python · REST · GraphQL · PostgreSQL · MySQL · SQL Server · Redis</p>
-<p><picture><img src="assets/icons/frontend.svg" width="18" height="18" align="top" alt=""></picture> <b>Frontend Engineering</b><br>
-JavaScript · Nuxt · React · Tailwind CSS</p>
-<p><picture><img src="assets/icons/architecture.svg" width="18" height="18" align="top" alt=""></picture> <b>Architecture &amp; Messaging</b><br>
-DDD · SOLID · RabbitMQ · Amazon SQS</p>
-<p><picture><img src="assets/icons/delivery.svg" width="18" height="18" align="top" alt=""></picture> <b>Infrastructure &amp; Delivery</b><br>
-AWS · Docker · GitHub Actions · GitLab CI/CD · Azure DevOps</p>
-<p><picture><img src="assets/icons/testing.svg" width="18" height="18" align="top" alt=""></picture> <b>Testing &amp; Observability</b><br>
-PHPUnit · Vitest · Playwright · Grafana · Sentry</p>
+<details>
+<summary>Read the library as text</summary>
 
-<p align="center"><br clear="all"><picture><img src="assets/decorations/shelf.svg" width="320" alt=""></picture></p>
+- **Core Technologies:** PHP, Laravel, Vue.js, TypeScript
+- **Backend & Data:** Python, REST, GraphQL, PostgreSQL, MySQL, SQL Server, Redis
+- **Frontend Engineering:** JavaScript, Nuxt, React, Tailwind CSS
+- **Architecture & Messaging:** DDD, SOLID, RabbitMQ, Amazon SQS
+- **Infrastructure & Delivery:** AWS, Docker, GitHub Actions, GitLab CI/CD, Azure DevOps
+- **Testing & Observability:** PHPUnit, Vitest, Playwright, Grafana, Sentry
+
+</details>
 
 ## Behind the code
 
@@ -219,11 +168,13 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 ## Contact
 
 <p align="center">
-<a href="https://aquifunciona.dev.br"><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""> Portfolio</a> &nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/ssampaior"><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""> LinkedIn</a> &nbsp;&nbsp;<br>
-<a href="mailto:raabesmps@gmail.com"><img src="assets/icons/email.svg" width="16" height="16" alt=""> raabesmps@gmail.com</a>
+<a href="https://aquifunciona.dev.br"><picture><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""></picture> Portfolio</a> &nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/ssampaior"><picture><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""></picture> LinkedIn</a> &nbsp;&nbsp;
+<a href="mailto:raabesmps@gmail.com"><picture><img src="assets/icons/email.svg" width="16" height="16" alt=""></picture> raabesmps@gmail.com</a>
 </p>
 
-<p align="center"><picture><img src="assets/rodolfo/footer.webp" width="150" alt="Rodolfo sitting, wagging his tail"></picture><br><picture><img src="assets/decorations/ledge.svg" width="320" alt=""></picture></p>
-
-<p align="center"><i>Built with curiosity, coffee, and questionable supervision from Rodolfo, Chief Sleeping Officer.</i></p>
+<p align="center">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/rodolfo/footer.webp"><img src="assets/rodolfo/footer.gif" width="170" alt="Rodolfo sitting and wagging his tail"></picture><br>
+<picture><img src="assets/decorations/ledge.svg" width="320" alt=""></picture><br>
+<i>Built with curiosity, coffee, and questionable supervision from Rodolfo, Chief Sleeping Officer.</i>
+</p>

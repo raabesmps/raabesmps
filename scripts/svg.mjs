@@ -43,7 +43,7 @@ export function canvas(width, height) {
       for (const glyph of font.stringToGlyphs(text)) {
         if (previous) cursor += (font.getKerningValue(previous, glyph) / font.unitsPerEm) * size
         const id = `g${weight}-${glyph.index}`
-        const d = glyph.getPath(0, 0, 100).toPathData(1)
+        const d = glyph.getPath(0, 0, 100).toPathData(0)
         if (d) {
           glyphs.set(id, d)
           uses.push(`<use href="#${id}" transform="translate(${round(cursor)} ${y}) scale(${size / 100})"/>`)

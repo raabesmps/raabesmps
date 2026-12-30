@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { core, projects, shelves } from '../scripts/data.mjs'
 import { MAX_ASSET, validate } from '../scripts/validate-readme.mjs'
 
 const readme = readFileSync('README.md', 'utf8')
@@ -9,15 +11,14 @@ const pt = '\n## Versão em português\n'
 test('the profile README passes validation', () => assert.deepEqual(validate(readme), []))
 
 test('approved metrics appear in both languages', () => {
-  const plain = readme.replace(/<[^>]+>|\*\*/g, ' ').replace(/\s+/g, ' ')
   for (const text of [
-    '70% of new purchases via PIX and boleto.',
-    '−60% in scheduling errors due to disconnected accounts.',
-    '5K paying customers.',
-    '70% das novas compras via PIX e boleto.',
-    '−60% em erros de agendamento',
-    '5 mil clientes pagantes.',
-  ]) assert.ok(plain.includes(text), text)
+    'alt="70% of new purchases via PIX and boleto."',
+    'alt="−60% in scheduling errors due to disconnected accounts."',
+    'alt="5K paying customers."',
+    '**70%** das novas compras via PIX e boleto.',
+    '**−60%** em erros de agendamento',
+    '**5 mil** clientes pagantes.',
+  ]) assert.ok(readme.includes(text), text)
   assert.doesNotMatch(readme, /5K\+|5 mil\+|Mid\/Senior|Pleno|Sênior|Boca Miúda/)
 })
 
@@ -41,9 +42,15 @@ test('the banner follows the colour scheme and keeps a light fallback', () => {
   assert.match(readme, /<img src="assets\/banners\/hero-light\.webp"[^>]+alt="Raabe Sampaio/)
 })
 
-test('each featured project has its cover with alt text', () => {
-  for (const name of ['mes-certo', 'howler', 'erilea', 'divino'])
-    assert.match(readme, new RegExp(`<img src="assets/projects/${name}\\.webp"[^>]+alt="[^"]+">`))
+test('each card says in its alt text what it draws', () => {
+  for (const project of projects) {
+    const alt = readme.match(new RegExp(`project-cards/${project.id}-light\\.svg" alt="([^"]+)"`))?.[1]
+    for (const text of [project.name, project.text, ...project.tech]) assert.ok(alt?.includes(text), `${project.id}: ${text}`)
+  }
+})
+
+test('the text version of the library lists everything on the panel', () => {
+  for (const name of [...core.map((c) => c.name), ...shelves.flatMap((s) => [s.name, ...s.tech])]) assert.ok(readme.includes(name), name)
 })
 
 test('the Portuguese version stays collapsed and unillustrated', () => {
@@ -52,9 +59,29 @@ test('the Portuguese version stays collapsed and unillustrated', () => {
   assert.doesNotMatch(portuguese, /<details open|<img|<picture/)
 })
 
-test('headings are structural: none inside tables and no skipped level', () => {
+test('headings are native, outside tables and without skipped levels', () => {
   for (const [table] of readme.matchAll(/<table[\s\S]*?<\/table>/g)) assert.doesNotMatch(table, /<h[1-6]/)
-  const levels = [...readme.matchAll(/^(#{1,6}) |<h([1-6])/gm)].map(([, hashes, tag]) => hashes?.length ?? Number(tag))
-  assert.equal(levels.filter((level) => level === 1).length, 1)
-  levels.reduce((previous, level) => (assert.ok(level <= previous + 1, `h${previous} to h${level}`), level))
+  const levels = [...readme.matchAll(/^(#{1,6}) /gm)].map(([, hashes]) => hashes.length)
+  levels.reduce((previous, level) => (assert.ok(level <= previous + 1), level), 1)
+})
+
+const components = readdirSync('assets/components', { recursive: true }).filter((file) => file.endsWith('.svg')).map((file) => `assets/components/${file}`)
+
+test('components are self-contained SVG', () => {
+  assert.ok(components.length >= 30)
+  for (const file of components) {
+    const svg = readFileSync(file, 'utf8')
+    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="\d+" height="\d+"/, file)
+    assert.match(svg, /<\/svg>\n$/, file)
+    assert.doesNotMatch(svg, /<script|<foreignObject|<style|href="(?!#|data:image\/webp;base64,)/, file)
+    const ids = new Set([...svg.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id))
+    for (const [, id] of svg.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), `${file}: #${id}`)
+  }
+})
+
+test('generation is deterministic and the committed components are current', () => {
+  const read = () => components.map((file) => readFileSync(file, 'utf8'))
+  const committed = read()
+  execFileSync(process.execPath, ['scripts/generate-assets.mjs'])
+  assert.deepEqual(read(), committed)
 })

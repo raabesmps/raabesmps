@@ -144,6 +144,28 @@ function library(theme, narrow, only = shelves) {
   return c
 }
 
+// Identification shown only on narrow screens, where the text painted on the banner is too small to read.
+function identity(theme) {
+  const t = themes[theme]
+  const c = canvas(320, 92)
+  c.text('Raabe Sampaio', 160, 32, 30, t.purple, 800, 'middle')
+  c.text('Full Stack Developer', 160, 56, 17, t.ink, 800, 'middle')
+  c.text('PHP  ·  Laravel  ·  Vue.js  ·  TypeScript', 160, 80, 13.5, t.muted, 600, 'middle')
+  return c
+}
+
+/** Rodolfo floats beside the text on wide screens; the wider canvas makes him stack on narrow ones. */
+function curious(width) {
+  const c = canvas(width, 146)
+  c.image('assets/components/art/curious.webp', (width - 210) / 2, 0, 210, 146)
+  return c
+}
+
+save('header', 'blank', canvas(1, 1))
+for (const theme of ['light', 'dark']) save('header', `identity-${theme}`, identity(theme))
+save('decorations', 'curious', curious(230))
+save('decorations', 'curious-narrow', curious(330))
+
 for (const theme of ['light', 'dark']) {
   for (const narrow of [false, true]) {
     const suffix = `${theme}${narrow ? '-narrow' : ''}`
