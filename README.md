@@ -170,7 +170,7 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 
 <p align="center">
 <a href="https://aquifunciona.dev.br"><picture><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""></picture>&nbsp;Portfolio</a> &nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/ssampaior"><picture><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""></picture>&nbsp;LinkedIn</a> &nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/ssampaior"><picture><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""></picture>&nbsp;LinkedIn</a><br>
 <a href="mailto:raabesmps@gmail.com"><picture><img src="assets/icons/email.svg" width="16" height="16" alt=""></picture>&nbsp;raabesmps@gmail.com</a>
 </p>
 
