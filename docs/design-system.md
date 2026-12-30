@@ -28,9 +28,25 @@ The art direction board is a composition reference only: its texts and tags are 
 
 ## Covers and Rodolfo
 
-- `assets/projects/`: four covers, 480×560, shown 142 px wide as one shelf (four in a row on desktop, two by two on mobile).
-- `assets/rodolfo/`: 360×250. In use: `curious` (projects), `books` (library), `footer`. Kept unused: `sleep` and `stretch`, because the themed banner already shows both poses.
+- `assets/projects/`: four covers, 480×560.
+- `assets/rodolfo/`: 360×250. In use: `curious` (on a ledge before the projects), `books` (floated in the library), `footer`. Kept unused: `sleep` and `stretch`, because the themed banner already shows both poses.
 - `assets/screenshots/`: real captures taken from each project's public repository, collapsed by default. Divino is private and has none.
+
+## Composition (G7.3, awaiting the creative direction's choice)
+
+- Bookshelf A (current README): each cover floats beside its entry, alternating sides; stacked on narrow screens.
+- Bookshelf B (`docs/previews/alternativa-b.md`): one linked shelf as index, then text entries. Delete whichever is not chosen.
+- Metrics: a three-column table with decorative seals; numbers and labels are native text.
+- Decorations come from `scripts/generate-decorations.mjs`; narrow-screen art from `scripts/generate-responsive.mjs`, to run again when an illustration changes.
+- Brand marks of the four core technologies come from Simple Icons (CC0 files; the marks belong to their owners). Decorative, with the name in text beside each.
+
+## What GitHub renders (observed on 2026-12-29)
+
+- `style` and classes are not available; layout uses `align`, tables, `details` and `picture`.
+- `srcset` is removed from `img` but kept on `source`, so display sizes are set through `source` densities.
+- `source media` works for colour scheme and viewport width.
+- A blank line ends an HTML block and splits the paragraph.
+- Not tested: GitHub mobile apps, screen readers, animated images.
 
 ## Known art defects (for the creative direction)
 
