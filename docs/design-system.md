@@ -32,11 +32,11 @@ The art direction board is a composition reference only: its texts and tags are 
 - `assets/rodolfo/`: 360×250. In use: `curious` (on a ledge before the projects), `books` (floated in the library), `footer`. Kept unused: `sleep` and `stretch`, because the themed banner already shows both poses.
 - `assets/screenshots/`: real captures taken from each project's public repository, collapsed by default. Divino is private and has none.
 
-## Composition (G7.3, awaiting the creative direction's choice)
+## Composition
 
-- Bookshelf A (current README): each cover floats beside its entry, alternating sides; stacked on narrow screens.
-- Bookshelf B (`docs/previews/alternativa-b.md`): one linked shelf as index, then text entries. Delete whichever is not chosen.
-- Metrics: a three-column table with decorative seals; numbers and labels are native text.
+- Bookshelf: editorial collection (option A), approved in G7.4. Each cover floats beside its entry, alternating sides, and stacks on narrow screens. Option B, a linked shelf used as an index, was discarded because the entries read as documentation again; its preview is in the history at `e53daf3`.
+- Metrics: three floated tables, so they sit in a row or stack by available width. Numbers are bold native text, not headings.
+- The screenshot control sits below its entry, so it is in the same place for every project and opens at full width.
 - Decorations come from `scripts/generate-decorations.mjs`; narrow-screen art from `scripts/generate-responsive.mjs`, to run again when an illustration changes.
 - Brand marks of the four core technologies come from Simple Icons (CC0 files; the marks belong to their owners). Decorative, with the name in text beside each.
 

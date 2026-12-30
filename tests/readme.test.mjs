@@ -51,3 +51,10 @@ test('the Portuguese version stays collapsed and unillustrated', () => {
   assert.match(portuguese, /<details>/)
   assert.doesNotMatch(portuguese, /<details open|<img|<picture/)
 })
+
+test('headings are structural: none inside tables and no skipped level', () => {
+  for (const [table] of readme.matchAll(/<table[\s\S]*?<\/table>/g)) assert.doesNotMatch(table, /<h[1-6]/)
+  const levels = [...readme.matchAll(/^(#{1,6}) |<h([1-6])/gm)].map(([, hashes, tag]) => hashes?.length ?? Number(tag))
+  assert.equal(levels.filter((level) => level === 1).length, 1)
+  levels.reduce((previous, level) => (assert.ok(level <= previous + 1, `h${previous} to h${level}`), level))
+})
