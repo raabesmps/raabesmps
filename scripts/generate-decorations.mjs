@@ -49,6 +49,6 @@ writeFileSync('assets/decorations/shelf.svg', shelf)
 writeFileSync('assets/decorations/ledge.svg', svg(320, 8, line('M8 3H312', PURPLE) + dot(8, 3, 3, ORANGE) + dot(312, 3, 3, ORANGE)))
 for (const [name, body] of Object.entries(glyphs)) writeFileSync(`assets/icons/${name}.svg`, svg(24, 24, body))
 for (const [name, glyph] of Object.entries(seals)) {
-  for (const [suffix, width] of [['', 232], ['-medium', 180], ['-stacked', 260]])
+  for (const [suffix, width] of [['', 250], ['-medium', 180], ['-stacked', 260]])
     writeFileSync(`assets/decorations/seal-${name}${suffix}.svg`, seal(glyph, width))
 }

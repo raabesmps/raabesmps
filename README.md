@@ -16,7 +16,7 @@ Backend systems, software architecture and integrations.<br>
 <sub>English (C2) · Portuguese (native) · Spanish (intermediate)</sub>
 </p>
 
-<p align="center"><br clear="all"><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
+<p align="center"><br clear="all"><picture><img src="assets/decorations/shelf.svg" width="320" alt=""></picture></p>
 
 ## About me
 
@@ -56,7 +56,7 @@ customers.
 </tr>
 </table>
 
-<p align="center"><br clear="all"><img src="assets/rodolfo/curious.webp" width="150" alt="Rodolfo peeking curiously over a pile of books"><br><img src="assets/decorations/ledge.svg" width="320" alt=""></p>
+<p align="center"><br clear="all"><picture><img src="assets/rodolfo/curious.webp" width="150" alt="Rodolfo peeking curiously over a pile of books"></picture><br><picture><img src="assets/decorations/ledge.svg" width="320" alt=""></picture></p>
 
 ## Selected projects — The Developer's Bookshelf
 
@@ -111,12 +111,13 @@ customers.
 
 <p>A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval.</p>
 <p><code>HTML</code> <code>JavaScript</code></p>
+<br clear="all">
 
-<p align="center"><br clear="all"><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
+<p align="center"><br clear="all"><picture><img src="assets/decorations/shelf.svg" width="320" alt=""></picture></p>
 
 ## The Technical Library
 
-<a href="#the-technical-library"><picture><source media="(max-width: 600px)" srcset="assets/responsive/books.webp 2x"><source media="(min-width: 601px)" srcset="assets/responsive/books-wide.webp 1.6x"><img src="assets/rodolfo/books.webp" align="left" alt="Rodolfo sleeping on top of three books"></picture></a>
+<picture><source media="(max-width: 600px)" srcset="assets/responsive/books.webp 2x"><source media="(min-width: 601px)" srcset="assets/responsive/books-wide.webp 1.6x"><img src="assets/rodolfo/books.webp" align="left" alt="Rodolfo sleeping on top of three books"></picture>
 
 **Core Technologies**
 
@@ -125,18 +126,18 @@ customers.
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/vue-dark.svg"><img src="assets/icons/vue-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Vue.js</b> &nbsp;&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/typescript-dark.svg"><img src="assets/icons/typescript-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>TypeScript</b>
 </p>
 
-<p><img src="assets/icons/data.svg" width="18" height="18" align="top" alt=""> <b>Backend &amp; Data</b><br>
+<p><picture><img src="assets/icons/data.svg" width="18" height="18" align="top" alt=""></picture> <b>Backend &amp; Data</b><br>
 Python · REST · GraphQL · PostgreSQL · MySQL · SQL Server · Redis</p>
-<p><img src="assets/icons/frontend.svg" width="18" height="18" align="top" alt=""> <b>Frontend Engineering</b><br>
+<p><picture><img src="assets/icons/frontend.svg" width="18" height="18" align="top" alt=""></picture> <b>Frontend Engineering</b><br>
 JavaScript · Nuxt · React · Tailwind CSS</p>
-<p><img src="assets/icons/architecture.svg" width="18" height="18" align="top" alt=""> <b>Architecture &amp; Messaging</b><br>
+<p><picture><img src="assets/icons/architecture.svg" width="18" height="18" align="top" alt=""></picture> <b>Architecture &amp; Messaging</b><br>
 DDD · SOLID · RabbitMQ · Amazon SQS</p>
-<p><img src="assets/icons/delivery.svg" width="18" height="18" align="top" alt=""> <b>Infrastructure &amp; Delivery</b><br>
+<p><picture><img src="assets/icons/delivery.svg" width="18" height="18" align="top" alt=""></picture> <b>Infrastructure &amp; Delivery</b><br>
 AWS · Docker · GitHub Actions · GitLab CI/CD · Azure DevOps</p>
-<p><img src="assets/icons/testing.svg" width="18" height="18" align="top" alt=""> <b>Testing &amp; Observability</b><br>
+<p><picture><img src="assets/icons/testing.svg" width="18" height="18" align="top" alt=""></picture> <b>Testing &amp; Observability</b><br>
 PHPUnit · Vitest · Playwright · Grafana · Sentry</p>
 
-<p align="center"><br clear="all"><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
+<p align="center"><br clear="all"><picture><img src="assets/decorations/shelf.svg" width="320" alt=""></picture></p>
 
 ## Behind the code
 
@@ -224,6 +225,6 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 <a href="mailto:raabesmps@gmail.com"><img src="assets/icons/email.svg" width="16" height="16" alt=""> raabesmps@gmail.com</a>
 </p>
 
-<p align="center"><img src="assets/rodolfo/footer.webp" width="150" alt="Rodolfo sitting, wagging his tail"><br><img src="assets/decorations/ledge.svg" width="320" alt=""></p>
+<p align="center"><picture><img src="assets/rodolfo/footer.webp" width="150" alt="Rodolfo sitting, wagging his tail"></picture><br><picture><img src="assets/decorations/ledge.svg" width="320" alt=""></picture></p>
 
 <p align="center"><i>Built with curiosity, coffee, and questionable supervision from Rodolfo, Chief Sleeping Officer.</i></p>
