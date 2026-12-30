@@ -27,4 +27,4 @@ for (const name of ['mes-certo', 'howler', 'erilea', 'divino']) {
 await narrow('assets/rodolfo/books.webp', 250, 'assets/responsive/books.webp')
 // Wide screens: Rodolfo stands left of the whole library, centred on its height.
 const books = await sharp('assets/rodolfo/books.webp').png().toBuffer()
-await save(360, 500, books, 0, 110, 'assets/responsive/books-wide.webp')
+await save(360, 590, books, 0, 150, 'assets/responsive/books-wide.webp')
