@@ -4,12 +4,12 @@
 </picture>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/header/identity-dark.svg"><source media="(max-width: 600px)" srcset="assets/components/header/identity-light.svg"><img src="assets/components/header/blank.svg" alt=""></picture><br>
-<a href="https://aquifunciona.dev.br"><picture><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""></picture> Portfolio</a> &nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/ssampaior"><picture><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""></picture> LinkedIn</a> &nbsp;&nbsp;
-<a href="mailto:raabesmps@gmail.com"><picture><img src="assets/icons/email.svg" width="16" height="16" alt=""></picture> Email</a> &nbsp;&nbsp;
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/components/header/identity-dark.svg"><source media="(max-width: 1011px)" srcset="assets/components/header/identity-light.svg"><img src="assets/components/header/blank.svg" alt=""></picture><br>
+<a href="https://aquifunciona.dev.br"><picture><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""></picture>&nbsp;Portfolio</a> &nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/ssampaior"><picture><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""></picture>&nbsp;LinkedIn</a> &nbsp;&nbsp;
+<a href="mailto:raabesmps@gmail.com"><picture><img src="assets/icons/email.svg" width="16" height="16" alt=""></picture>&nbsp;Email</a> &nbsp;&nbsp;
 <a href="#versão-em-português">Português</a><br>
-<sub>Available for remote roles · English (C2) · Portuguese (native) · Spanish (intermediate)</sub>
+<sub>Available for remote roles · English&nbsp;(C2) · Portuguese&nbsp;(native) · Spanish&nbsp;(intermediate)</sub>
 </p>
 
 ## About me
@@ -27,9 +27,9 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 ## Professional impact
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/metrics/payments-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/metrics/payments-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/metrics/payments-dark.svg"><img src="assets/components/metrics/payments-light.svg" alt="70% of new purchases via PIX and boleto."></picture>
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/metrics/scheduling-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/metrics/scheduling-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/metrics/scheduling-dark.svg"><img src="assets/components/metrics/scheduling-light.svg" alt="−60% in scheduling errors due to disconnected accounts."></picture>
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/metrics/customers-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/metrics/customers-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/metrics/customers-dark.svg"><img src="assets/components/metrics/customers-light.svg" alt="5K paying customers."></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/components/metrics/payments-dark-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/components/metrics/payments-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/metrics/payments-dark.svg"><img src="assets/components/metrics/payments-light.svg" alt="70% of new purchases via PIX and boleto."></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/components/metrics/scheduling-dark-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/components/metrics/scheduling-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/metrics/scheduling-dark.svg"><img src="assets/components/metrics/scheduling-light.svg" alt="−60% in scheduling errors due to disconnected accounts."></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/components/metrics/customers-dark-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/components/metrics/customers-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/metrics/customers-dark.svg"><img src="assets/components/metrics/customers-light.svg" alt="5K paying customers."></picture>
 </p>
 
 ## Selected projects — The Developer's Bookshelf
@@ -65,7 +65,8 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 </td></tr></table>
 <table align="left"><tr><td>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/components/project-cards/divino-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/components/project-cards/divino-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/components/project-cards/divino-dark.svg"><img src="assets/components/project-cards/divino-light.svg" alt="Divino. A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval. Built with HTML, JavaScript. Personal, private project."></picture>
-<p align="center">Private project<br><sub>No public demo or repository</sub></p>
+<p align="center">Private project</p>
+<p align="center"><sub>No public demo or repository</sub></p>
 </td></tr></table>
 <br clear="all">
 
@@ -168,9 +169,9 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 ## Contact
 
 <p align="center">
-<a href="https://aquifunciona.dev.br"><picture><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""></picture> Portfolio</a> &nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/ssampaior"><picture><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""></picture> LinkedIn</a> &nbsp;&nbsp;
-<a href="mailto:raabesmps@gmail.com"><picture><img src="assets/icons/email.svg" width="16" height="16" alt=""></picture> raabesmps@gmail.com</a>
+<a href="https://aquifunciona.dev.br"><picture><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""></picture>&nbsp;Portfolio</a> &nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/ssampaior"><picture><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""></picture>&nbsp;LinkedIn</a> &nbsp;&nbsp;
+<a href="mailto:raabesmps@gmail.com"><picture><img src="assets/icons/email.svg" width="16" height="16" alt=""></picture>&nbsp;raabesmps@gmail.com</a>
 </p>
 
 <p align="center">

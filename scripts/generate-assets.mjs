@@ -62,10 +62,10 @@ function card(p, theme, narrow) {
   const t = themes[theme]
   const colour = identities[p.identity][theme]
   const width = narrow ? 300 : 394
-  const height = narrow ? 318 : 250
+  const height = narrow ? 318 : 230
   const c = canvas(width, height)
-  c.rect(1, 1, width - 2, height - 2, 18, t.surface, colour, 2)
-  c.rect(18, 0, 74, 7, 3, colour)
+  c.rect(0, 0, width, height, 16, colour)
+  c.rect(6, 0, width - 6, height, 14, t.surface)
   const art = `assets/components/art/${p.id}.webp`
   if (narrow) {
     c.image(art, 10, 16, 96, 112)
@@ -77,8 +77,8 @@ function card(p, theme, narrow) {
     c.image(art, 10, 24, 128, 149)
     c.text(p.name, 150, 48, 25, colour, 800)
     paragraph(c, wrap(p.text, 228, 14.5), 150, 76, 14.5, 20, t.ink)
-    if (p.note) c.text(p.note, 150, 184, 12.5, t.muted, 600)
-    chips(c, p.tech, 18, 200, 360, 12.5, colour, t)
+    if (p.note) c.text(p.note, 150, 168, 12.5, t.muted, 600)
+    chips(c, p.tech, 18, 184, 360, 12.5, colour, t)
   }
   return c
 }
