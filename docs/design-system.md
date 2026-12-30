@@ -18,7 +18,7 @@ Approved illustrations keep their own colours. Do not recolour them.
 - All essential information is native text; art is never the only carrier.
 - No badges, neon, generic gradients, constellations or endless animation.
 - No remote images or rendering services.
-- Budget (provisional until the real art exists): 500 KB per asset, 2 MB total.
+- Budget (provisional until the art is homologated): 500 KB per asset, 2 MB total.
 
 ## Banner
 
@@ -26,11 +26,18 @@ Split from the approved dual composition without redrawing: `hero-dark.webp` (20
 
 The art direction board is a composition reference only: its texts and tags are not a source of facts.
 
-## Pending art
+## Covers and Rodolfo
 
-| Slot | File | Note |
-| --- | --- | --- |
-| Project covers | `assets/projects/` | four books |
-| Rodolfo | `assets/rodolfo/` | curious, sleeping by books, sitting |
+- `assets/projects/`: four covers, 480×560, shown 142 px wide as one shelf (four in a row on desktop, two by two on mobile).
+- `assets/rodolfo/`: 360×250. In use: `curious` (projects), `books` (library), `footer`. Kept unused: `sleep` and `stretch`, because the themed banner already shows both poses.
+- `assets/screenshots/`: real captures taken from each project's public repository, collapsed by default. Divino is private and has none.
 
-Animation support and reduced motion on GitHub have not been verified yet; nothing is animated.
+## Known art defects (for the creative direction)
+
+- `projects/howler.webp`: part of the bottom edge was lost in the cut-out.
+- `rodolfo/curious.webp` and `books.webp`: an opaque cream patch remains between the leaves, visible in dark mode.
+- `rodolfo/stretch.webp`: two detached dashes were removed; nothing else was changed.
+
+## Motion
+
+Nothing is animated. A tail movement needs drawn frames: deforming the approved still would redraw it. Ask for 3 or 4 frames of `footer` to build a finite animated WebP, and test autoplay and reduced motion on GitHub then.

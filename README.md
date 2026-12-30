@@ -5,8 +5,7 @@
 
 # Raabe Sampaio
 
-**Full Stack Developer**<br>
-Backend systems, software architecture and integrations.<br>
+**Full Stack Developer** · Backend systems, software architecture and integrations.<br>
 PHP · Laravel · Vue.js · TypeScript
 
 [Portfolio](https://aquifunciona.dev.br) · [LinkedIn](https://www.linkedin.com/in/ssampaior) · [Email](mailto:raabesmps@gmail.com) · [Português](#versão-em-português)
@@ -29,6 +28,13 @@ I have a cat, an inconvenient sense of curiosity and a hard time keeping my hobb
 
 ## Selected projects — The Developer's Bookshelf
 
+<p align="center">
+<a href="https://mes-certo.aquifunciona.dev.br"><img src="assets/projects/mes-certo.webp" width="142" alt="Mês Certo, illustrated book cover"></a>
+<a href="https://howler.aquifunciona.dev.br"><img src="assets/projects/howler.webp" width="142" alt="Howler, illustrated book cover"></a>
+<a href="https://demo-erilea.aquifunciona.dev.br"><img src="assets/projects/erilea.webp" width="142" alt="Erilea Map, illustrated book cover"></a>
+<img src="assets/projects/divino.webp" width="142" alt="Divino, illustrated book cover">
+</p>
+
 ### Mês Certo
 
 A data-driven travel planning plugin: best month to go, attractions, map and itinerary.
@@ -36,6 +42,13 @@ A data-driven travel planning plugin: best month to go, attractions, map and iti
 `PHP` `WordPress` `React` `PHPUnit`
 
 [Live demo](https://mes-certo.aquifunciona.dev.br) · [Showcase repository](https://github.com/raabesmps/mes-certo)
+
+<details>
+<summary>Screenshot</summary>
+
+<img src="assets/screenshots/mes-certo.webp" width="100%" alt="Mês Certo showing the best months for hiking in Paraty">
+
+</details>
 
 ### Howler
 
@@ -45,13 +58,27 @@ Ephemeral voice messages through single-use links, handling concurrency, tokens 
 
 [Live demo](https://howler.aquifunciona.dev.br) · [Source code](https://github.com/raabesmps/howler)
 
+<details>
+<summary>Screenshot</summary>
+
+<img src="assets/screenshots/howler.webp" width="100%" alt="Six Howler screens, from writing the message to the envelope burning">
+
+</details>
+
 ### Erilea Map
 
 An interactive fantasy map with navigation designed to avoid spoilers, cartography, rendering and automated tests.
 
-`Vue.js` `TypeScript` `Leaflet` `Python`
+`Vue.js` `TypeScript` `Leaflet`
 
 [Live demo](https://demo-erilea.aquifunciona.dev.br) · [Source code](https://github.com/raabesmps/erilea-map) · [Devlog](https://erilea.aquifunciona.dev.br)
+
+<details>
+<summary>Screenshot</summary>
+
+<img src="assets/screenshots/erilea.webp" width="100%" alt="Erilea Map on desktop, with the book selector and journey routes">
+
+</details>
 
 ### Divino
 
@@ -59,16 +86,29 @@ A personal multi-agent orchestrator with scheduled runs, history, cost monitorin
 
 `HTML` `JavaScript`
 
+<p align="center"><img src="assets/rodolfo/curious.webp" width="180" alt="Rodolfo peeking curiously over a pile of books"></p>
+
 ## The Technical Library
 
-| Shelf | Technologies |
-| --- | --- |
-| **Core Technologies** | PHP, Laravel, Vue.js, TypeScript |
-| **Backend & Data** | Python, REST, GraphQL, PostgreSQL, MySQL, SQL Server, Redis |
-| **Frontend Engineering** | JavaScript, Nuxt, React, Tailwind CSS |
-| **Architecture & Messaging** | DDD, SOLID, RabbitMQ, Amazon SQS |
-| **Infrastructure & Delivery** | AWS, Docker, GitHub Actions, GitLab CI/CD, Azure DevOps |
-| **Testing & Observability** | PHPUnit, Vitest, Playwright, Grafana, Sentry |
+<p align="center"><img src="assets/rodolfo/books.webp" width="200" alt="Rodolfo sleeping on top of three books"></p>
+
+**Core Technologies**<br>
+PHP · Laravel · Vue.js · TypeScript
+
+**Backend & Data**<br>
+Python · REST · GraphQL · PostgreSQL · MySQL · SQL Server · Redis
+
+**Frontend Engineering**<br>
+JavaScript · Nuxt · React · Tailwind CSS
+
+**Architecture & Messaging**<br>
+DDD · SOLID · RabbitMQ · Amazon SQS
+
+**Infrastructure & Delivery**<br>
+AWS · Docker · GitHub Actions · GitLab CI/CD · Azure DevOps
+
+**Testing & Observability**<br>
+PHPUnit · Vitest · Playwright · Grafana · Sentry
 
 ## Behind the code
 
@@ -116,7 +156,7 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 
 - [Mês Certo](https://mes-certo.aquifunciona.dev.br): plugin de planejamento de viagens orientado por dados, com melhor mês, atrações, mapa e roteiro. PHP, WordPress, React e PHPUnit. [Vitrine](https://github.com/raabesmps/mes-certo)
 - [Howler](https://howler.aquifunciona.dev.br): mensagens de voz efêmeras por links de uso único, com tratamento de concorrência, tokens e integrações de IA. Laravel, Vue.js, TypeScript e PostgreSQL. [Código](https://github.com/raabesmps/howler)
-- [Mapa de Erilea](https://demo-erilea.aquifunciona.dev.br): mapa interativo de fantasia com navegação pensada para evitar spoilers, cartografia, renderização e testes automatizados. Vue.js, TypeScript, Leaflet e Python. [Código](https://github.com/raabesmps/erilea-map) · [Diário](https://erilea.aquifunciona.dev.br)
+- [Mapa de Erilea](https://demo-erilea.aquifunciona.dev.br): mapa interativo de fantasia com navegação pensada para evitar spoilers, cartografia, renderização e testes automatizados. Vue.js, TypeScript e Leaflet. [Código](https://github.com/raabesmps/erilea-map) · [Diário](https://erilea.aquifunciona.dev.br)
 - Divino: orquestrador pessoal multiagente com execução agendada, histórico, monitoramento de custos, fallback e aprovação humana. HTML e JavaScript.
 
 ### Biblioteca técnica
@@ -151,5 +191,7 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 ## Contact
 
 [Portfolio](https://aquifunciona.dev.br) · [LinkedIn](https://www.linkedin.com/in/ssampaior) · [raabesmps@gmail.com](mailto:raabesmps@gmail.com)
+
+<p align="center"><img src="assets/rodolfo/footer.webp" width="160" alt="Rodolfo sitting, wagging his tail"></p>
 
 *Built with curiosity, coffee, and questionable supervision from Rodolfo, Chief Sleeping Officer.*

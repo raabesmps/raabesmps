@@ -39,3 +39,8 @@ test('the banner follows the colour scheme and keeps a light fallback', () => {
   assert.match(readme, /<source media="\(prefers-color-scheme: dark\)" srcset="assets\/banners\/hero-dark\.webp">/)
   assert.match(readme, /<img src="assets\/banners\/hero-light\.webp"[^>]+alt="Raabe Sampaio/)
 })
+
+test('each featured project has its cover with alt text', () => {
+  for (const name of ['mes-certo', 'howler', 'erilea', 'divino'])
+    assert.match(readme, new RegExp(`<img src="assets/projects/${name}\\.webp" width="142" alt="[^"]+">`))
+})
