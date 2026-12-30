@@ -14,11 +14,12 @@ Backend systems, software architecture and integrations.<br>
 <p align="center">
 <a href="https://aquifunciona.dev.br"><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""> Portfolio</a> &nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/ssampaior"><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""> LinkedIn</a> &nbsp;&nbsp;
+
 <a href="mailto:raabesmps@gmail.com"><img src="assets/icons/email.svg" width="16" height="16" alt=""> Email</a>
 </p>
 
 <p align="center">
-<sub>Available for remote roles &nbsp;❦&nbsp; English (C2) · Portuguese (native) · Spanish (intermediate) &nbsp;❦&nbsp; <a href="#versão-em-português">Português</a></sub>
+<sub>Available for remote roles<br>English (C2) · Portuguese (native) · Spanish (intermediate) &nbsp;❦&nbsp; <a href="#versão-em-português">Português</a></sub>
 </p>
 
 <p align="center"><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
@@ -35,25 +36,25 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 
 <table align="center">
 <tr>
-<td align="center" width="33%">
+<td align="center" valign="top" width="33%">
 <picture><source media="(max-width: 600px)" srcset="assets/decorations/seal-payments-small.svg"><img src="assets/decorations/seal-payments.svg" alt=""></picture>
-<h3>70%</h3>
+<h2>70%</h2>
 <sub>of new purchases via PIX and boleto.</sub>
 </td>
-<td align="center" width="33%">
+<td align="center" valign="top" width="33%">
 <picture><source media="(max-width: 600px)" srcset="assets/decorations/seal-scheduling-small.svg"><img src="assets/decorations/seal-scheduling.svg" alt=""></picture>
-<h3>−60%</h3>
+<h2>−60%</h2>
 <sub>in scheduling errors due to disconnected accounts.</sub>
 </td>
-<td align="center" width="33%">
+<td align="center" valign="top" width="33%">
 <picture><source media="(max-width: 600px)" srcset="assets/decorations/seal-customers-small.svg"><img src="assets/decorations/seal-customers.svg" alt=""></picture>
-<h3>5K</h3>
+<h2>5K</h2>
 <sub>paying customers.</sub>
 </td>
 </tr>
 </table>
 
-<p align="right"><img src="assets/rodolfo/curious.webp" width="150" alt="Rodolfo peeking curiously over a pile of books"><br><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
+<p align="center"><img src="assets/rodolfo/curious.webp" width="150" alt="Rodolfo peeking curiously over a pile of books"><br><img src="assets/decorations/ledge.svg" width="320" alt=""></p>
 
 ## Selected projects — The Developer's Bookshelf
 
@@ -117,20 +118,20 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/php-dark.svg"><img src="assets/icons/php-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>PHP</b> &nbsp;&nbsp;
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/laravel-dark.svg"><img src="assets/icons/laravel-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Laravel</b> &nbsp;&nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/laravel-dark.svg"><img src="assets/icons/laravel-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Laravel</b><br> &nbsp;&nbsp;
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/vue-dark.svg"><img src="assets/icons/vue-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Vue.js</b> &nbsp;&nbsp;
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/typescript-dark.svg"><img src="assets/icons/typescript-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>TypeScript</b>
 </p>
 
-<p><img src="assets/icons/data.svg" width="18" height="18" alt=""> <b>Backend &amp; Data</b><br>
+<p><img src="assets/icons/data.svg" width="18" height="18" align="top" alt=""> <b>Backend &amp; Data</b><br>
 Python · REST · GraphQL · PostgreSQL · MySQL · SQL Server · Redis</p>
-<p><img src="assets/icons/frontend.svg" width="18" height="18" alt=""> <b>Frontend Engineering</b><br>
+<p><img src="assets/icons/frontend.svg" width="18" height="18" align="top" alt=""> <b>Frontend Engineering</b><br>
 JavaScript · Nuxt · React · Tailwind CSS</p>
-<p><img src="assets/icons/architecture.svg" width="18" height="18" alt=""> <b>Architecture &amp; Messaging</b><br>
+<p><img src="assets/icons/architecture.svg" width="18" height="18" align="top" alt=""> <b>Architecture &amp; Messaging</b><br>
 DDD · SOLID · RabbitMQ · Amazon SQS</p>
-<p><img src="assets/icons/delivery.svg" width="18" height="18" alt=""> <b>Infrastructure &amp; Delivery</b><br>
+<p><img src="assets/icons/delivery.svg" width="18" height="18" align="top" alt=""> <b>Infrastructure &amp; Delivery</b><br>
 AWS · Docker · GitHub Actions · GitLab CI/CD · Azure DevOps</p>
-<p><img src="assets/icons/testing.svg" width="18" height="18" alt=""> <b>Testing &amp; Observability</b><br>
+<p><img src="assets/icons/testing.svg" width="18" height="18" align="top" alt=""> <b>Testing &amp; Observability</b><br>
 PHPUnit · Vitest · Playwright · Grafana · Sentry</p>
 
 <br clear="all">
@@ -220,9 +221,10 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 <p align="center">
 <a href="https://aquifunciona.dev.br"><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""> Portfolio</a> &nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/ssampaior"><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""> LinkedIn</a> &nbsp;&nbsp;
+<br>
 <a href="mailto:raabesmps@gmail.com"><img src="assets/icons/email.svg" width="16" height="16" alt=""> raabesmps@gmail.com</a>
 </p>
 
-<p align="center"><img src="assets/rodolfo/footer.webp" width="150" alt="Rodolfo sitting, wagging his tail"><br><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
+<p align="center"><img src="assets/rodolfo/footer.webp" width="150" alt="Rodolfo sitting, wagging his tail"><br><img src="assets/decorations/ledge.svg" width="320" alt=""></p>
 
 <p align="center"><i>Built with curiosity, coffee, and questionable supervision from Rodolfo, Chief Sleeping Officer.</i></p>

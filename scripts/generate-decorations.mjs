@@ -45,6 +45,8 @@ const seal = (glyph, width) => {
 mkdirSync('assets/decorations', { recursive: true })
 mkdirSync('assets/icons', { recursive: true })
 writeFileSync('assets/decorations/shelf.svg', shelf)
+// a bare ledge for Rodolfo to sit on
+writeFileSync('assets/decorations/ledge.svg', svg(320, 8, line('M8 3H312', PURPLE) + dot(8, 3, 3, ORANGE) + dot(312, 3, 3, ORANGE)))
 for (const [name, body] of Object.entries(glyphs)) writeFileSync(`assets/icons/${name}.svg`, svg(24, 24, body))
 for (const [name, glyph] of Object.entries(seals)) {
   writeFileSync(`assets/decorations/seal-${name}.svg`, seal(glyph, 220))
