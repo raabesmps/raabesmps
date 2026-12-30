@@ -31,7 +31,7 @@ In my spare time, I read fantasy, write, build side projects and turn fictional 
 <table align="left">
 <tr>
 <td align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/decorations/seal-payments-stacked.svg"><source media="(max-width: 1279px)" srcset="assets/decorations/seal-payments-medium.svg"><img src="assets/decorations/seal-payments.svg" alt=""></picture><br>
+<picture><source media="(max-width: 380px)" srcset="assets/decorations/seal-payments-small.svg"><source media="(max-width: 600px)" srcset="assets/decorations/seal-payments-stacked.svg"><source media="(max-width: 1279px)" srcset="assets/decorations/seal-payments-medium.svg"><img src="assets/decorations/seal-payments.svg" alt=""></picture><br>
 <b>70%</b> of new purchases<br>
 via PIX and boleto.
 </td>
@@ -40,7 +40,7 @@ via PIX and boleto.
 <table align="left">
 <tr>
 <td align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/decorations/seal-scheduling-stacked.svg"><source media="(max-width: 1279px)" srcset="assets/decorations/seal-scheduling-medium.svg"><img src="assets/decorations/seal-scheduling.svg" alt=""></picture><br>
+<picture><source media="(max-width: 380px)" srcset="assets/decorations/seal-scheduling-small.svg"><source media="(max-width: 600px)" srcset="assets/decorations/seal-scheduling-stacked.svg"><source media="(max-width: 1279px)" srcset="assets/decorations/seal-scheduling-medium.svg"><img src="assets/decorations/seal-scheduling.svg" alt=""></picture><br>
 <b>−60%</b> in scheduling errors due to<br>
 disconnected accounts.
 </td>
@@ -49,7 +49,7 @@ disconnected accounts.
 <table align="left">
 <tr>
 <td align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/decorations/seal-customers-stacked.svg"><source media="(max-width: 1279px)" srcset="assets/decorations/seal-customers-medium.svg"><img src="assets/decorations/seal-customers.svg" alt=""></picture><br>
+<picture><source media="(max-width: 380px)" srcset="assets/decorations/seal-customers-small.svg"><source media="(max-width: 600px)" srcset="assets/decorations/seal-customers-stacked.svg"><source media="(max-width: 1279px)" srcset="assets/decorations/seal-customers-medium.svg"><img src="assets/decorations/seal-customers.svg" alt=""></picture><br>
 <b>5K</b> paying<br>
 customers.
 </td>
@@ -110,8 +110,7 @@ customers.
 ### Divino
 
 <p>A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval.</p>
-<p><code>HTML</code> <code>JavaScript</code></p>
-<br clear="all">
+<p><code>HTML</code> <code>JavaScript</code><br clear="all"></p>
 
 <p align="center"><br clear="all"><picture><img src="assets/decorations/shelf.svg" width="320" alt=""></picture></p>
 
