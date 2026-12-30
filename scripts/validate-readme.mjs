@@ -13,7 +13,7 @@ export function validate(readme, { exists = existsSync, size = (path) => statSyn
 
   for (const [, attr, value] of readme.matchAll(/\b(src|srcset)="([^"]+)"/g)) {
     if (/^https?:/.test(value)) errors.push(`remote ${attr}: ${value}`)
-    else assets.add(value)
+    else assets.add(value.split(' ')[0])
   }
   for (const [, path] of readme.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) assets.add(path)
   for (const [tag] of readme.matchAll(/<img\b[^>]*>/g)) {
@@ -35,13 +35,14 @@ export function validate(readme, { exists = existsSync, size = (path) => statSyn
   if (total > MAX_TOTAL) errors.push(`assets over total budget: ${total} bytes`)
 
   const anchors = new Set([...readme.matchAll(/^#{1,6} (.+)$/gm)].map(([, title]) => slug(title)))
-  for (const [, anchor] of readme.matchAll(/\]\(#([^)]+)\)/g)) {
+  for (const [, markdown, html] of readme.matchAll(/\]\(#([^)]+)\)|href="#([^"]+)"/g)) {
+    const anchor = markdown ?? html
     if (!anchors.has(anchor)) errors.push(`broken anchor: #${anchor}`)
   }
 
   const [english, portuguese] = readme.split('## Versão em português')
   if (portuguese === undefined) return [...errors, 'missing Portuguese version']
-  const links = (text) => new Set([...text.matchAll(/\]\(((?:https|mailto):[^)\s]+)\)/g)].map(([, url]) => url))
+  const links = (text) => new Set([...text.matchAll(/(?:\]\(|href=")((?:https|mailto):[^)"\s]+)/g)].map(([, url]) => url))
   const inEnglish = links(english)
   const inPortuguese = links(portuguese.split('## Contact')[0])
   for (const url of inEnglish) if (!inPortuguese.has(url)) errors.push(`link only in English: ${url}`)

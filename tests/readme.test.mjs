@@ -9,14 +9,15 @@ const pt = '\n## Versão em português\n'
 test('the profile README passes validation', () => assert.deepEqual(validate(readme), []))
 
 test('approved metrics appear in both languages', () => {
+  const plain = readme.replace(/<[^>]+>|\*\*/g, ' ').replace(/\s+/g, ' ')
   for (const text of [
-    '**70%** of new purchases via PIX and boleto.',
-    '**−60%** in scheduling errors due to disconnected accounts.',
-    '**5K** paying customers.',
-    '**70%** das novas compras via PIX e boleto.',
-    '**−60%** em erros de agendamento',
-    '**5 mil** clientes pagantes.',
-  ]) assert.ok(readme.includes(text), text)
+    '70% of new purchases via PIX and boleto.',
+    '−60% in scheduling errors due to disconnected accounts.',
+    '5K paying customers.',
+    '70% das novas compras via PIX e boleto.',
+    '−60% em erros de agendamento',
+    '5 mil clientes pagantes.',
+  ]) assert.ok(plain.includes(text), text)
   assert.doesNotMatch(readme, /5K\+|5 mil\+|Mid\/Senior|Pleno|Sênior|Boca Miúda/)
 })
 
@@ -42,5 +43,11 @@ test('the banner follows the colour scheme and keeps a light fallback', () => {
 
 test('each featured project has its cover with alt text', () => {
   for (const name of ['mes-certo', 'howler', 'erilea', 'divino'])
-    assert.match(readme, new RegExp(`<img src="assets/projects/${name}\\.webp" width="142" alt="[^"]+">`))
+    assert.match(readme, new RegExp(`<img src="assets/projects/${name}\\.webp"[^>]+alt="[^"]+">`))
+})
+
+test('the Portuguese version stays collapsed and unillustrated', () => {
+  const portuguese = readme.split('## Versão em português')[1].split('## Contact')[0]
+  assert.match(portuguese, /<details>/)
+  assert.doesNotMatch(portuguese, /<details open|<img|<picture/)
 })

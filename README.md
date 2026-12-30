@@ -3,14 +3,25 @@
   <img src="assets/banners/hero-light.webp" width="100%" alt="Raabe Sampaio, Full Stack Developer. Illustration of a study with a monitor, books, a map of Erilea and Rodolfo the cat.">
 </picture>
 
-# Raabe Sampaio
+<h1 align="center">Raabe Sampaio</h1>
 
-**Full Stack Developer** · Backend systems, software architecture and integrations.<br>
-PHP · Laravel · Vue.js · TypeScript
+<p align="center">
+<b>Full Stack Developer</b><br>
+Backend systems, software architecture and integrations.<br>
+<sub>PHP · Laravel · Vue.js · TypeScript</sub>
+</p>
 
-[Portfolio](https://aquifunciona.dev.br) · [LinkedIn](https://www.linkedin.com/in/ssampaior) · [Email](mailto:raabesmps@gmail.com) · [Português](#versão-em-português)
+<p align="center">
+<a href="https://aquifunciona.dev.br"><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""> Portfolio</a> &nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/ssampaior"><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""> LinkedIn</a> &nbsp;&nbsp;
+<a href="mailto:raabesmps@gmail.com"><img src="assets/icons/email.svg" width="16" height="16" alt=""> Email</a>
+</p>
 
-Available for remote roles. English (C2) · Portuguese (native) · Spanish (intermediate).
+<p align="center">
+<sub>Available for remote roles &nbsp;❦&nbsp; English (C2) · Portuguese (native) · Spanish (intermediate) &nbsp;❦&nbsp; <a href="#versão-em-português">Português</a></sub>
+</p>
+
+<p align="center"><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
 
 ## About me
 
@@ -18,105 +29,121 @@ I've been developing software for nearly 10 years, working across payments, trav
 
 In my spare time, I read fantasy, write, build side projects and turn fictional maps into interactive experiences.
 
-I have a cat, an inconvenient sense of curiosity and a hard time keeping my hobbies code-free.
+> I have a cat, an inconvenient sense of curiosity and a hard time keeping my hobbies code-free.
 
 ## Professional impact
 
-- **70%** of new purchases via PIX and boleto.
-- **−60%** in scheduling errors due to disconnected accounts.
-- **5K** paying customers.
+<table align="center">
+<tr>
+<td align="center" width="33%">
+<picture><source media="(max-width: 600px)" srcset="assets/decorations/seal-payments-small.svg"><img src="assets/decorations/seal-payments.svg" alt=""></picture>
+<h3>70%</h3>
+<sub>of new purchases via PIX and boleto.</sub>
+</td>
+<td align="center" width="33%">
+<picture><source media="(max-width: 600px)" srcset="assets/decorations/seal-scheduling-small.svg"><img src="assets/decorations/seal-scheduling.svg" alt=""></picture>
+<h3>−60%</h3>
+<sub>in scheduling errors due to disconnected accounts.</sub>
+</td>
+<td align="center" width="33%">
+<picture><source media="(max-width: 600px)" srcset="assets/decorations/seal-customers-small.svg"><img src="assets/decorations/seal-customers.svg" alt=""></picture>
+<h3>5K</h3>
+<sub>paying customers.</sub>
+</td>
+</tr>
+</table>
+
+<p align="right"><img src="assets/rodolfo/curious.webp" width="150" alt="Rodolfo peeking curiously over a pile of books"><br><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
 
 ## Selected projects — The Developer's Bookshelf
 
-<p align="center">
-<a href="https://mes-certo.aquifunciona.dev.br"><img src="assets/projects/mes-certo.webp" width="142" alt="Mês Certo, illustrated book cover"></a>
-<a href="https://howler.aquifunciona.dev.br"><img src="assets/projects/howler.webp" width="142" alt="Howler, illustrated book cover"></a>
-<a href="https://demo-erilea.aquifunciona.dev.br"><img src="assets/projects/erilea.webp" width="142" alt="Erilea Map, illustrated book cover"></a>
-<img src="assets/projects/divino.webp" width="142" alt="Divino, illustrated book cover">
-</p>
+<a href="https://mes-certo.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/mes-certo.webp 2x"><img src="assets/projects/mes-certo.webp" srcset="assets/projects/mes-certo.webp 3x" align="left" alt="Mês Certo, illustrated book cover"></picture></a>
 
 ### Mês Certo
 
-A data-driven travel planning plugin: best month to go, attractions, map and itinerary.
-
-`PHP` `WordPress` `React` `PHPUnit`
-
-[Live demo](https://mes-certo.aquifunciona.dev.br) · [Showcase repository](https://github.com/raabesmps/mes-certo)
-
+<p>A data-driven travel planning plugin: best month to go, attractions, map and itinerary.</p>
+<p><code>PHP</code> <code>WordPress</code> <code>React</code> <code>PHPUnit</code></p>
+<p><a href="https://mes-certo.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/mes-certo">Showcase repository</a></p>
 <details>
-<summary>Screenshot</summary>
-
+<summary>View project screenshot</summary>
+<br>
 <img src="assets/screenshots/mes-certo.webp" width="100%" alt="Mês Certo showing the best months for hiking in Paraty">
-
 </details>
+<br clear="all">
+
+<a href="https://howler.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/howler.webp 2x"><img src="assets/projects/howler.webp" srcset="assets/projects/howler.webp 3x" align="right" alt="Howler, illustrated book cover"></picture></a>
 
 ### Howler
 
-Ephemeral voice messages through single-use links, handling concurrency, tokens and AI integrations.
-
-`Laravel` `Vue.js` `TypeScript` `PostgreSQL`
-
-[Live demo](https://howler.aquifunciona.dev.br) · [Source code](https://github.com/raabesmps/howler)
-
+<p>Ephemeral voice messages through single-use links, handling concurrency, tokens and AI integrations.</p>
+<p><code>Laravel</code> <code>Vue.js</code> <code>TypeScript</code> <code>PostgreSQL</code></p>
+<p><a href="https://howler.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/howler">Source code</a></p>
 <details>
-<summary>Screenshot</summary>
-
+<summary>View project screenshot</summary>
+<br>
 <img src="assets/screenshots/howler.webp" width="100%" alt="Six Howler screens, from writing the message to the envelope burning">
-
 </details>
+<br clear="all">
+
+<a href="https://demo-erilea.aquifunciona.dev.br"><picture><source media="(max-width: 600px)" srcset="assets/responsive/erilea.webp 2x"><img src="assets/projects/erilea.webp" srcset="assets/projects/erilea.webp 3x" align="left" alt="Erilea Map, illustrated book cover"></picture></a>
 
 ### Erilea Map
 
-An interactive fantasy map with navigation designed to avoid spoilers, cartography, rendering and automated tests.
-
-`Vue.js` `TypeScript` `Leaflet`
-
-[Live demo](https://demo-erilea.aquifunciona.dev.br) · [Source code](https://github.com/raabesmps/erilea-map) · [Devlog](https://erilea.aquifunciona.dev.br)
-
+<p>An interactive fantasy map with navigation designed to avoid spoilers, cartography, rendering and automated tests.</p>
+<p><code>Vue.js</code> <code>TypeScript</code> <code>Leaflet</code></p>
+<p><a href="https://demo-erilea.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/erilea-map">Source code</a> · <a href="https://erilea.aquifunciona.dev.br">Devlog</a></p>
 <details>
-<summary>Screenshot</summary>
-
+<summary>View project screenshot</summary>
+<br>
 <img src="assets/screenshots/erilea.webp" width="100%" alt="Erilea Map on desktop, with the book selector and journey routes">
-
 </details>
+<br clear="all">
+
+<picture><source media="(max-width: 600px)" srcset="assets/responsive/divino.webp 2x"><img src="assets/projects/divino.webp" srcset="assets/projects/divino.webp 3x" align="right" alt="Divino, illustrated book cover"></picture>
 
 ### Divino
 
-A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval.
+<p>A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval.</p>
+<p><code>HTML</code> <code>JavaScript</code></p>
+<br clear="all">
 
-`HTML` `JavaScript`
-
-<p align="center"><img src="assets/rodolfo/curious.webp" width="180" alt="Rodolfo peeking curiously over a pile of books"></p>
+<p align="center"><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
 
 ## The Technical Library
 
-<p align="center"><img src="assets/rodolfo/books.webp" width="200" alt="Rodolfo sleeping on top of three books"></p>
+<a href="#the-technical-library"><picture><source media="(max-width: 600px)" srcset="assets/responsive/books.webp 2x"><img src="assets/rodolfo/books.webp" srcset="assets/rodolfo/books.webp 1.6x" align="right" alt="Rodolfo sleeping on top of three books"></picture></a>
 
-**Core Technologies**<br>
-PHP · Laravel · Vue.js · TypeScript
+**Core Technologies**
 
-**Backend & Data**<br>
-Python · REST · GraphQL · PostgreSQL · MySQL · SQL Server · Redis
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/php-dark.svg"><img src="assets/icons/php-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>PHP</b> &nbsp;&nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/laravel-dark.svg"><img src="assets/icons/laravel-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Laravel</b> &nbsp;&nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/vue-dark.svg"><img src="assets/icons/vue-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>Vue.js</b> &nbsp;&nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/typescript-dark.svg"><img src="assets/icons/typescript-light.svg" width="22" height="22" alt=""></picture>&nbsp;<b>TypeScript</b>
+</p>
 
-**Frontend Engineering**<br>
-JavaScript · Nuxt · React · Tailwind CSS
+<p><img src="assets/icons/data.svg" width="18" height="18" alt=""> <b>Backend &amp; Data</b><br>
+Python · REST · GraphQL · PostgreSQL · MySQL · SQL Server · Redis</p>
+<p><img src="assets/icons/frontend.svg" width="18" height="18" alt=""> <b>Frontend Engineering</b><br>
+JavaScript · Nuxt · React · Tailwind CSS</p>
+<p><img src="assets/icons/architecture.svg" width="18" height="18" alt=""> <b>Architecture &amp; Messaging</b><br>
+DDD · SOLID · RabbitMQ · Amazon SQS</p>
+<p><img src="assets/icons/delivery.svg" width="18" height="18" alt=""> <b>Infrastructure &amp; Delivery</b><br>
+AWS · Docker · GitHub Actions · GitLab CI/CD · Azure DevOps</p>
+<p><img src="assets/icons/testing.svg" width="18" height="18" alt=""> <b>Testing &amp; Observability</b><br>
+PHPUnit · Vitest · Playwright · Grafana · Sentry</p>
 
-**Architecture & Messaging**<br>
-DDD · SOLID · RabbitMQ · Amazon SQS
+<br clear="all">
 
-**Infrastructure & Delivery**<br>
-AWS · Docker · GitHub Actions · GitLab CI/CD · Azure DevOps
-
-**Testing & Observability**<br>
-PHPUnit · Vitest · Playwright · Grafana · Sentry
+<p align="center"><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
 
 ## Behind the code
 
-- Decisions and trade-offs are written down.
-- Critical flows are covered by automated tests.
-- CI/CD is reproducible.
-- Accessibility, performance and maintainability are part of the work.
-- I use AI agents, and I remain responsible for what gets delivered.
+- **Decisions and trade-offs** are written down.
+- **Critical flows** are covered by automated tests.
+- **CI/CD** is reproducible.
+- **Accessibility, performance and maintainability** are part of the work.
+- **I use AI agents,** and I remain responsible for what gets delivered.
 
 <details>
 <summary><strong>More projects</strong></summary>
@@ -190,8 +217,12 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 
 ## Contact
 
-[Portfolio](https://aquifunciona.dev.br) · [LinkedIn](https://www.linkedin.com/in/ssampaior) · [raabesmps@gmail.com](mailto:raabesmps@gmail.com)
+<p align="center">
+<a href="https://aquifunciona.dev.br"><img src="assets/icons/portfolio.svg" width="16" height="16" alt=""> Portfolio</a> &nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/ssampaior"><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""> LinkedIn</a> &nbsp;&nbsp;
+<a href="mailto:raabesmps@gmail.com"><img src="assets/icons/email.svg" width="16" height="16" alt=""> raabesmps@gmail.com</a>
+</p>
 
-<p align="center"><img src="assets/rodolfo/footer.webp" width="160" alt="Rodolfo sitting, wagging his tail"></p>
+<p align="center"><img src="assets/rodolfo/footer.webp" width="150" alt="Rodolfo sitting, wagging his tail"><br><img src="assets/decorations/shelf.svg" width="320" alt=""></p>
 
-*Built with curiosity, coffee, and questionable supervision from Rodolfo, Chief Sleeping Officer.*
+<p align="center"><i>Built with curiosity, coffee, and questionable supervision from Rodolfo, Chief Sleeping Officer.</i></p>
