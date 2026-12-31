@@ -15,8 +15,7 @@
 <p align="center">I&#39;ve been developing software for nearly 10 years, working across payments, travel, social media and artificial intelligence.</p>
 <p align="center">In my spare time, I read fantasy, write, build side projects and turn fictional maps into interactive experiences.</p>
 
-<p align="center"><em>I have a cat, an inconvenient sense of curiosity and a hard time keeping my hobbies code-free.</em></p>
-<p align="center">— Raabe<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/ornaments/flourish-dark.svg"><img src="assets/editorial/ornaments/flourish-light.svg" alt=""></picture></p>
+<p align="center"><em>I have a cat, an inconvenient sense of curiosity and a hard time keeping my hobbies code-free.</em><br>— Raabe<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/ornaments/flourish-dark.svg"><img src="assets/editorial/ornaments/flourish-light.svg" alt=""></picture></p>
 
 <p align="center"><strong>Available for remote roles</strong><br>Portuguese&nbsp;—&nbsp;Native · English&nbsp;—&nbsp;C2 · Spanish&nbsp;—&nbsp;Intermediate</p>
 
@@ -25,16 +24,22 @@
 <a name="professional-impact"></a>
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/editorial/titles/impact-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/editorial/titles/impact-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/titles/impact-dark.svg"><img src="assets/editorial/titles/impact-light.svg" alt="Professional impact"></picture></h2>
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/editorial/markers/payments-dark-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/editorial/markers/payments-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/markers/payments-dark.svg"><img src="assets/editorial/markers/payments-light.svg" alt=""></picture>
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/editorial/markers/scheduling-dark-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/editorial/markers/scheduling-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/markers/scheduling-dark.svg"><img src="assets/editorial/markers/scheduling-light.svg" alt=""></picture>
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/editorial/markers/customers-dark-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/editorial/markers/customers-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/markers/customers-dark.svg"><img src="assets/editorial/markers/customers-light.svg" alt=""></picture>
+<p>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/editorial/markers/payments-dark-compact.svg"><source media="(max-width: 1011px)" srcset="assets/editorial/markers/payments-light-compact.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/markers/payments-dark.svg"><img src="assets/editorial/markers/payments-light.svg" alt="" align="left"></picture>
+<br>
+<b>70%</b> of new purchases via PIX and boleto.<br clear="left">
 </p>
 
-<p align="center">
-<b>70%</b> of new purchases via PIX and boleto.<br>
-<b>−60%</b> in scheduling errors due to disconnected accounts.<br>
-<b>5K</b> paying customers.
+<p>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/editorial/markers/scheduling-dark-compact.svg"><source media="(max-width: 1011px)" srcset="assets/editorial/markers/scheduling-light-compact.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/markers/scheduling-dark.svg"><img src="assets/editorial/markers/scheduling-light.svg" alt="" align="left"></picture>
+<br>
+<b>−60%</b> in scheduling errors due to disconnected accounts.<br clear="left">
+</p>
+
+<p>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 1011px)" srcset="assets/editorial/markers/customers-dark-compact.svg"><source media="(max-width: 1011px)" srcset="assets/editorial/markers/customers-light-compact.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/markers/customers-dark.svg"><img src="assets/editorial/markers/customers-light.svg" alt="" align="left"></picture>
+<br>
+<b>5K</b> paying customers.<br clear="left">
 </p>
 <!-- /editorial:opening -->
 

@@ -33,12 +33,12 @@ function title(text, theme, narrow) {
   if (narrow) {
     const lines = balance(text, 34, 290)
     const height = lines.length * 42 + 40
-    const c = canvas(340, height)
+    const c = canvas(340, height - 8, 8)
     c.pressed(lines.map((line, i) => [line, 170, 36 + i * 42]), 34, t.heading, t.speckle)
     c.raw(underline(t, 170, height - 16, 100) + sprig(16, height - 6, 0.7, t.leaf) + sprig(324, height - 6, 0.7, t.leaf, true))
     return c.toString()
   }
-  const c = canvas(760, 104)
+  const c = canvas(760, 81, 10)
   c.pressed([[text, 380, 54]], 42, t.heading, t.speckle)
   const half = measure('display', text, 42) / 2
   c.raw(underline(t, 380, 82, Math.min(120, half)))
@@ -78,7 +78,7 @@ function flourish(theme) {
 /** Name and role for narrow columns, where the lettering on the banner is too small to read. */
 function identity(theme) {
   const t = editorial[theme]
-  const c = canvas(320, 96)
+  const c = canvas(320, 84, 8)
   c.text('display', 'Raabe Sampaio', 160, 34, 32, t.heading)
   c.text('display', 'Full Stack Developer', 160, 62, 18, t.heading)
   c.text('body', 'PHP  ·  Laravel  ·  Vue.js  ·  TypeScript', 160, 86, 15, t.heading)
@@ -88,15 +88,18 @@ function identity(theme) {
 /** The curious cat and their books, resting on the illustrated shelf. */
 function vignette(theme) {
   const t = editorial[theme]
-  const c = canvas(340, 196)
+  const c = canvas(340, 144, 36)
   c.image(CLEANED, 50, 0, 240, 167)
   c.raw(`<g transform="translate(0 144)">${shelfShapes(t, 340)}</g>`)
   c.raw(sprig(10, 156, 0.8, t.leaf) + star(30, 70, 6, t.gold) + star(312, 44, 5, t.gold) + star(322, 118, 4, t.terracotta))
   return c.toString()
 }
 
+const MARKER_WIDTH = 80
+const INDENT = 150
+
 /** A bookmark carrying only the number; the full result is the native caption beside it. */
-function marker(id, value, theme, narrow) {
+function marker(id, value, theme, compact) {
   const m = markers[theme]
   const t = editorial[theme]
   const shape = 'M14 34Q14 28 20 28L150 27Q157 27 157 34L158 250L86 222L13 251Z'
@@ -111,9 +114,11 @@ function marker(id, value, theme, narrow) {
     stroke('M178 114v30M173 114l-4 29M183 114l4 29', t.terracotta, 2.4),
     `<circle cx="178" cy="112" r="6" fill="${t.gold}"/>`,
   ].join('')
-  // wider than half of any column below the breakpoint, so the three always stack
-  const c = narrow ? canvas(460, 304) : canvas(196, 262)
-  c.raw(narrow ? '<g transform="translate(117 2) scale(1.15)">' : '<g>')
+  // on wide columns, empty space at the left brings the marker and its caption towards the centre
+  const indent = compact ? 0 : INDENT
+  const scale = MARKER_WIDTH / 182
+  const c = canvas(indent + MARKER_WIDTH, Math.round(248 * scale))
+  c.raw(`<g transform="translate(${indent} 0) scale(${scale.toFixed(4)}) translate(-10 -4)">`)
   c.raw(drawing)
   // one size for the three, set by the widest result
   const size = Math.min(48, ...metrics.map((x) => Math.floor((112 / measure('display', x.value, 100)) * 100)))
@@ -136,13 +141,15 @@ export const heading = (base, { anchor, id, text }, level = 2) =>
 export const shelfTag = (base) => `<p align="center">${responsive(`${base}/ornaments/shelf`, '', ' width="100%"')}</p>`
 export const ornamentTag = (base, name) => `<p align="center">${picture(`${base}/ornaments/${name}`, '')}</p>`
 
-/** Up to this width the profile column cannot hold three markers, nor make the banner legible. */
+/** Up to this width the column has no room to indent the markers, nor to make the banner legible. */
 export const COLUMN = 1011
 
 const themed = (path, alt, attributes = '') => picture(path, alt, attributes)
-const markerTag = (base, id, attributes = '') =>
-  `<picture><source media="(prefers-color-scheme: dark) and (max-width: ${COLUMN}px)" srcset="${base}/markers/${id}-dark-narrow.svg"><source media="(max-width: ${COLUMN}px)" srcset="${base}/markers/${id}-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="${base}/markers/${id}-dark.svg"><img src="${base}/markers/${id}-light.svg" alt=""${attributes}></picture>`
+const markerTag = (base, id) =>
+  `<picture><source media="(prefers-color-scheme: dark) and (max-width: ${COLUMN}px)" srcset="${base}/markers/${id}-dark-compact.svg"><source media="(max-width: ${COLUMN}px)" srcset="${base}/markers/${id}-light-compact.svg"><source media="(prefers-color-scheme: dark)" srcset="${base}/markers/${id}-dark.svg"><img src="${base}/markers/${id}-light.svg" alt="" align="left"></picture>`
 const caption = (m) => `<b>${m.value}</b> ${m.text}`
+/** One marker floated beside its caption; the break above the words centres them on it. */
+const row = (base, m) => `<p>\n${markerTag(base, m.id)}\n<br>\n${caption(m)}<br clear="left">\n</p>`
 const escapeText = (text) => text.replaceAll("'", '&#39;')
 
 /** Banner to Professional impact, as it stands in the profile README. */
@@ -161,8 +168,7 @@ ${heading(base, byId.hello)}
 
 ${opening.paragraphs.map((p) => `<p align="center">${escapeText(p)}</p>`).join('\n')}
 
-<p align="center"><em>${opening.note}</em></p>
-<p align="center">${opening.signature}<br>${themed(`${base}/ornaments/flourish`, '')}</p>
+<p align="center"><em>${opening.note}</em><br>${opening.signature}<br>${themed(`${base}/ornaments/flourish`, '')}</p>
 
 <p align="center"><strong>${opening.availability}</strong><br>${opening.languages.map((l) => l.replaceAll(' ', '&nbsp;')).join(' · ')}</p>
 
@@ -170,13 +176,7 @@ ${opening.paragraphs.map((p) => `<p align="center">${escapeText(p)}</p>`).join('
 
 ${heading(base, byId.impact)}
 
-<p align="center">
-${metrics.map((m) => markerTag(base, m.id)).join('\n')}
-</p>
-
-<p align="center">
-${metrics.map(caption).join('<br>\n')}
-</p>`
+${metrics.map((m) => row(base, m)).join('\n\n')}`
 }
 
 export const START = '<!-- editorial:opening, generated by scripts/editorial/generate.mjs -->'
@@ -188,23 +188,15 @@ export function withOpening(readme) {
   return `${before}${START}\n${openingMarkdown()}\n${END}${rest.split(END)[1]}`
 }
 
-/** The two compositions that pair each caption with its marker, for comparison. */
+/** The compact rows on a page of their own, to check them in GitHub's renderer. */
 function layouts() {
   const base = '../../assets/editorial'
   return `<!-- Generated by scripts/editorial/generate.mjs. Do not edit by hand. -->
-# Professional impact: compositions compared
+# Professional impact: compact markers
 
-The [profile README](../../README.md) shows the three markers in a row with the captions under the row. GitHub offers no borderless container that could hold a caption under each one.
+Proof page for the composition of the [profile README](../../README.md): one row per result, the marker floated beside its native caption, with no table.
 
-## Caption under each marker
-
-One column at every width.
-
-${metrics.map((m) => `<p align="center">${markerTag(base, m.id)}<br>${caption(m)}</p>`).join('\n\n')}
-
-## Markers beside their captions, alternating
-
-${metrics.map((m, i) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${base}/markers/${m.id}-dark.svg"><img src="${base}/markers/${m.id}-light.svg" alt="" width="96" align="${i % 2 ? 'right' : 'left'}" hspace="12"></picture>\n\n<br>\n\n${caption(m)}\n\n<br clear="all">`).join('\n\n')}
+${metrics.map((m) => row(base, m)).join('\n\n')}
 `
 }
 
@@ -237,7 +229,7 @@ export function build() {
     files[`assets/editorial/opening/curious-${theme}.svg`] = vignette(theme)
     for (const m of metrics) {
       files[`assets/editorial/markers/${m.id}-${theme}.svg`] = marker(m.id, m.value, theme, false)
-      files[`assets/editorial/markers/${m.id}-${theme}-narrow.svg`] = marker(m.id, m.value, theme, true)
+      files[`assets/editorial/markers/${m.id}-${theme}-compact.svg`] = marker(m.id, m.value, theme, true)
     }
     files[`assets/editorial/ornaments/shelf-${theme}.svg`] = shelf(theme, 760)
     files[`assets/editorial/ornaments/shelf-${theme}-narrow.svg`] = shelf(theme, 340)

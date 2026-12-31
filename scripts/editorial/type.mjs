@@ -49,7 +49,8 @@ export function sprig(x, y, scale, colour, flip = false) {
   return `<g transform="translate(${round(x)} ${y}) scale(${flip ? -scale : scale} ${scale})"><path d="M0 0Q26 -4 52 -18" fill="none" stroke="${colour}" stroke-width="1.6" stroke-linecap="round"/>${leaf(12, -2, -62)}${leaf(20, -3, 38)}${leaf(32, -8, -68)}${leaf(40, -11, 22)}${leaf(52, -18, -30)}</g>`
 }
 
-export function canvas(width, height) {
+/** `lift` trims that many units of empty space off the top of the drawing. */
+export function canvas(width, height, lift = 0) {
   const glyphs = new Map()
   const body = []
   let grain = ''
@@ -82,12 +83,12 @@ export function canvas(width, height) {
     pressed: (lines, size, fill, speckle) => {
       const shapes = lines.map(([text, x, y]) => uses('display', text, x, y, size)).join('')
       grain = `${grainTile(speckle)}<clipPath id="ink">${shapes}</clipPath>`
-      body.push(`<g fill="${fill}">${shapes}</g><rect width="${width}" height="${height}" fill="url(#grain)" opacity="0.6" clip-path="url(#ink)"/>`)
+      body.push(`<g fill="${fill}">${shapes}</g><rect width="${width}" height="${height + lift}" fill="url(#grain)" opacity="0.6" clip-path="url(#ink)"/>`)
     },
     toString: () => {
       const paths = [...glyphs].map(([id, d]) => `<path id="${id}" d="${d}"/>`).join('')
       const defs = paths || grain ? `<defs>${paths}${grain}</defs>` : ''
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${defs}${body.join('')}</svg>\n`
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${defs}${lift ? `<g transform="translate(0 -${lift})">${body.join('')}</g>` : body.join('')}</svg>\n`
     },
   }
 }
