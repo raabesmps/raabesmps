@@ -101,7 +101,7 @@
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/titles/book-divino-dark.svg"><img src="assets/editorial/titles/book-divino-light.svg" alt="Divino"></picture></h3>
 <p align="center">Divino. A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval.</p>
 <p align="center">HTML · JavaScript</p>
-<p align="center">Private project<br><sub>No public demo or repository</sub></p>
+<p align="center">Personal, private project<br><sub>No public demo or repository</sub></p>
 <br clear="all">
 <!-- /editorial:bookshelf -->
 

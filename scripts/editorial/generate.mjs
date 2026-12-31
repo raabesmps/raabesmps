@@ -196,7 +196,7 @@ function volume(p, index) {
   const base = 'assets/editorial/titles/book-' + p.id
   const links = p.links.length
     ? `<p align="center">${p.links.map(([label, url]) => `<a href="${url}">${label}</a>`).join(' · ')}</p>`
-    : '<p align="center">Private project<br><sub>No public demo or repository</sub></p>'
+    : `<p align="center">${p.note}<br><sub>No public demo or repository</sub></p>`
   const screenshot = p.screenshot
     ? `\n<div align="center">\n<details>\n<summary>View project screenshot</summary>\n<br>\n<img src="assets/screenshots/${p.id}.webp" width="360" alt="${p.screenshot}">\n</details>\n</div>`
     : ''

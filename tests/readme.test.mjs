@@ -58,7 +58,7 @@ test('the bookshelf writes each project as native text, in the approved order', 
 test('the covers alternate sides without tables, and the private project has no links', () => {
   assert.deepEqual(volumes.map((v) => v.match(/ align="(left|right)"/)[1]), ['left', 'right', 'left', 'right'])
   assert.doesNotMatch(shelf, /<table/)
-  assert.match(volumes[3], /Private project/)
+  assert.match(volumes[3], /Personal, private project/)
   assert.doesNotMatch(volumes[3], /<a href|<details/)
 })
 
