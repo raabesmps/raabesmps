@@ -72,7 +72,7 @@ test('the library writes the favourites and the five numbered notes as native te
 })
 
 test('the Portuguese version stays collapsed and unillustrated', () => {
-  const portuguese = readme.split('## Versão em português')[1].split('## Contact')[0]
+  const portuguese = readme.split('## Versão em português')[1].split('<!-- editorial:closing')[0]
   assert.match(portuguese, /<details>/)
   assert.doesNotMatch(portuguese, /<details open|<img|<picture/)
 })
@@ -81,6 +81,22 @@ test('headings are native, outside tables and without skipped levels', () => {
   for (const [table] of readme.matchAll(/<table[\s\S]*?<\/table>/g)) assert.doesNotMatch(table, /<h[1-6]/)
   const levels = [...readme.matchAll(/^(#{1,6}) /gm)].map(([, hashes]) => hashes.length)
   levels.reduce((previous, level) => (assert.ok(level <= previous + 1), level), 1)
+})
+
+test('the colophon keeps its words native, in both languages, and never names the cat', () => {
+  const closing = readme.split('<!-- editorial:closing,')[1]
+  const portuguese = readme.split('## Versão em português')[1].split('<!-- editorial:closing')[0]
+  for (const text of ['alt="A note from my cat"', 'OFFICIAL INSPECTION', 'Mostly from a comfortable sleeping position.', '— Chief Sleeping Officer', 'Approved by the cat.']) assert.ok(closing.includes(text), text)
+  for (const text of ['Uma nota do meu gato', 'INSPEÇÃO OFICIAL', 'Principalmente de uma confortável posição de dormir.', '— Diretor de Sonecas', 'Aprovado pelo gato.']) assert.ok(portuguese.includes(text), text)
+  assert.doesNotMatch(readme.replace(/(src|srcset)="[^"]*"/g, ''), /Rodolfo/i)
+  assert.doesNotMatch(closing, /rodolfo|<table/i)
+})
+
+test('both languages name the same technologies and projects', () => {
+  const [english, portuguese] = readme.split('## Versão em português')
+  const names = [...technicalLibrary.volumes, ...technicalLibrary.notes.flatMap((n) => n.tech), ...projects.flatMap((p) => p.tech), 'Browser Image Editor', 'Hand Tracker', 'StudyPlan AI']
+  for (const name of names) assert.ok(english.includes(name) && portuguese.includes(name), name)
+  assert.doesNotMatch(readme, /AWS SQS/)
 })
 
 const components = readdirSync('assets/components', { recursive: true }).filter((file) => file.endsWith('.svg')).map((file) => `assets/components/${file}`)

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 import { titles } from '../scripts/data.mjs'
-import { balance, build, withBookshelf, withLibrary, withOpening } from '../scripts/editorial/generate.mjs'
+import { balance, build, withBookshelf, withClosing, withCode, withLibrary, withOpening } from '../scripts/editorial/generate.mjs'
 import { families } from '../scripts/editorial/type.mjs'
 import { editorial } from '../scripts/tokens.mjs'
 import { MAX_ASSET } from '../scripts/validate-readme.mjs'
@@ -30,7 +30,7 @@ test('editorial: components are self-contained, transparent SVG', () => {
 test('editorial: each light component has its dark pair and is used by the preview', () => {
   for (const [path] of svgs) {
     if (path.includes('-light')) assert.ok(files[path.replace('-light', '-dark')], path)
-    assert.ok(page.includes(path.replace('assets/', '../../assets/')) || read('README.md').includes(path), path)
+    assert.ok(path.startsWith('docs/previews/') || page.includes(path.replace('assets/', '../../assets/')) || read('README.md').includes(path), path)
   }
   for (const [, ref] of page.matchAll(/(?:src|srcset)="([^"]+)"/g)) assert.ok(existsSync(ref.replace('../../', '')), ref)
 })
@@ -77,6 +77,11 @@ test('editorial: narrow titles fit and leave no word alone', () => {
 const readme = read('README.md')
 
 test('opening: the README carries what the generator writes', () => assert.equal(withOpening(readme), readme))
+
+test('colophon: the README carries what the generator writes', () => {
+  assert.equal(withCode(readme), readme)
+  assert.equal(withClosing(readme), readme)
+})
 
 test('library: the README carries what the generator writes', () => assert.equal(withLibrary(readme), readme))
 

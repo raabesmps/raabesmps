@@ -9,6 +9,6 @@ The [profile README](../../README.md) sets the five notes in one column, with th
 
 <table>
 <tr><td width="50%" valign="top"><b>01 — Backend &amp; Data</b><br>Python · REST · GraphQL · PostgreSQL · MySQL · SQL Server · Redis</td><td width="50%" valign="top"><b>02 — Frontend</b><br>JavaScript · Nuxt · React · Tailwind CSS</td></tr>
-<tr><td width="50%" valign="top"><b>03 — Architecture &amp; Messaging</b><br>DDD · SOLID · RabbitMQ · AWS SQS</td><td width="50%" valign="top"><b>04 — Infrastructure &amp; Delivery</b><br>AWS · Docker · GitLab CI/CD · GitHub Actions · Azure DevOps</td></tr>
+<tr><td width="50%" valign="top"><b>03 — Architecture &amp; Messaging</b><br>DDD · SOLID · RabbitMQ · Amazon SQS</td><td width="50%" valign="top"><b>04 — Infrastructure &amp; Delivery</b><br>AWS · Docker · GitLab CI/CD · GitHub Actions · Azure DevOps</td></tr>
 <tr><td width="50%" valign="top"><b>05 — Testing &amp; Observability</b><br>PHPUnit · Vitest · Playwright · Grafana · Sentry</td></tr>
 </table>

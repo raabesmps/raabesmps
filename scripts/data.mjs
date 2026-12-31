@@ -44,7 +44,7 @@ export const technicalLibrary = {
   notes: [
     { title: 'Backend & Data', tech: ['Python', 'REST', 'GraphQL', 'PostgreSQL', 'MySQL', 'SQL Server', 'Redis'] },
     { title: 'Frontend', tech: ['JavaScript', 'Nuxt', 'React', 'Tailwind CSS'] },
-    { title: 'Architecture & Messaging', tech: ['DDD', 'SOLID', 'RabbitMQ', 'AWS SQS'] },
+    { title: 'Architecture & Messaging', tech: ['DDD', 'SOLID', 'RabbitMQ', 'Amazon SQS'] },
     { title: 'Infrastructure & Delivery', tech: ['AWS', 'Docker', 'GitLab CI/CD', 'GitHub Actions', 'Azure DevOps'] },
     { title: 'Testing & Observability', tech: ['PHPUnit', 'Vitest', 'Playwright', 'Grafana', 'Sentry'] },
   ],
@@ -58,7 +58,25 @@ export const titles = [
   { id: 'library', anchor: 'technical-library', text: 'The Technical Library' },
   { id: 'code', anchor: 'behind-the-code', text: 'Behind the code' },
   { id: 'note', anchor: 'note-from-my-cat', text: 'A note from my cat' },
+  { id: 'contact', anchor: 'contact', text: 'Let’s build something interesting.' },
 ]
+
+/** The colophon, as approved in G7.7.2-E. The cat is never named here. */
+export const closing = {
+  practices: [
+    ['Decisions and trade-offs', ' are written down.'],
+    ['Critical flows', ' are covered by automated tests.'],
+    ['CI/CD', ' is reproducible.'],
+    ['Accessibility, performance and maintainability', ' are part of the work.'],
+    ['I use AI agents,', ' and I remain responsible for what gets delivered.'],
+  ],
+  links: [['Portfolio', 'https://aquifunciona.dev.br'], ['LinkedIn', 'https://www.linkedin.com/in/ssampaior'], ['raabesmps@gmail.com', 'mailto:raabesmps@gmail.com']],
+  inspection: 'OFFICIAL INSPECTION',
+  note: 'All projects have been personally supervised. Mostly from a comfortable sleeping position.',
+  signature: '— Chief Sleeping Officer',
+  approval: 'Approved by the cat.',
+  cat: 'An orange cat sitting contentedly',
+}
 
 /** The opening of the editorial edition. Approved wording: change only with approval. */
 export const opening = {

@@ -70,3 +70,29 @@ while (pending.length) {
 }
 console.log('librarian wash', washed, 'pixels')
 await sharp(library.data, { raw: library.info }).webp({ quality: 90, alphaQuality: 100 }).toFile(LIBRARIAN)
+
+export const SITTING = 'assets/editorial/closing/cat.webp'
+const sitting = await sharp('assets/rodolfo/footer.webp').ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+{
+  const { width, height } = sitting.info
+  const data = sitting.data
+  // the floor wash under the sitting cat: clear what touches the transparent area, stopping at any outline
+  const wash = (i) => data[i] > 125 && data[i + 1] > 90 && data[i + 2] > 70 && data[i] >= data[i + 1] && data[i] - data[i + 1] < 80
+  const queue = []
+  for (let y = 196; y < height; y++) for (let x = 0; x < width; x++) if (!data[(y * width + x) * 4 + 3]) queue.push([x, y])
+  let cleared = 0
+  while (queue.length) {
+    const [x, y] = queue.pop()
+    for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+      if (nx < 0 || nx >= width || ny < 196 || ny >= height) continue
+      const i = (ny * width + nx) * 4
+      if (!data[i + 3] || !wash(i)) continue
+      data[i + 3] = 0
+      cleared++
+      queue.push([nx, ny])
+    }
+  }
+  console.log('sitting cat wash', cleared, 'pixels')
+}
+mkdirSync('assets/editorial/closing', { recursive: true })
+await sharp(sitting.data, { raw: sitting.info }).extract({ left: 0, top: 12, width: 360, height: 220 }).webp({ quality: 86, alphaQuality: 100 }).toFile(SITTING)

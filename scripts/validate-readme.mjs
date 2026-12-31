@@ -44,7 +44,7 @@ export function validate(readme, { exists = existsSync, size = (path) => statSyn
   if (portuguese === undefined) return [...errors, 'missing Portuguese version']
   const links = (text) => new Set([...text.matchAll(/(?:\]\(|href=")((?:https|mailto):[^)"\s]+)/g)].map(([, url]) => url))
   const inEnglish = links(english)
-  const inPortuguese = links(portuguese.split('## Contact')[0])
+  const inPortuguese = links(portuguese.split('<!-- editorial:closing')[0])
   for (const url of inEnglish) if (!inPortuguese.has(url)) errors.push(`link only in English: ${url}`)
   for (const url of inPortuguese) if (!inEnglish.has(url)) errors.push(`link only in Portuguese: ${url}`)
 

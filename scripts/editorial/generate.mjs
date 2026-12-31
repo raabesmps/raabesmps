@@ -2,10 +2,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { metrics, opening, projects, technicalLibrary, titles } from '../data.mjs'
+import { closing, metrics, opening, projects, technicalLibrary, titles } from '../data.mjs'
 import { editorial, identities, markers } from '../tokens.mjs'
-import { CLEANED } from './art.mjs'
-import { canvas, measure, sprig, star } from './type.mjs'
+import { CLEANED, SITTING } from './art.mjs'
+import { canvas, measure, sprig, star, wrap } from './type.mjs'
 
 /** Widths at which a picture swaps to the narrow drawing. */
 export const NARROW = 600
@@ -33,14 +33,18 @@ function title(text, theme, narrow) {
   if (narrow) {
     const lines = balance(text, 34, 290)
     const height = lines.length * 42 + 40
+    // only a line wider than the canvas is set smaller
+    const widest = Math.max(...lines.map((line) => measure('display', line, 34)))
+    const size = widest <= 320 ? 34 : Math.floor((34 * 320) / widest)
     const c = canvas(340, height - 8, 8)
-    c.pressed(lines.map((line, i) => [line, 170, 36 + i * 42]), 34, t.heading, t.speckle)
+    c.pressed(lines.map((line, i) => [line, 170, 36 + i * 42]), size, t.heading, t.speckle)
     c.raw(underline(t, 170, height - 16, 100) + sprig(16, height - 6, 0.7, t.leaf) + sprig(324, height - 6, 0.7, t.leaf, true))
     return c.toString()
   }
   const c = canvas(760, 81, 10)
-  c.pressed([[text, 380, 54]], 42, t.heading, t.speckle)
-  const half = measure('display', text, 42) / 2
+  const size = measure('display', text, 42) <= 600 ? 42 : Math.floor((600 / measure('display', text, 100)) * 100)
+  c.pressed([[text, 380, 54]], size, t.heading, t.speckle)
+  const half = measure('display', text, size) / 2
   c.raw(underline(t, 380, 82, Math.min(120, half)))
   // the ornaments hug the words, so short and long titles keep the same balance
   c.raw(sprig(380 - half - 74, 66, 0.95, t.leaf) + sprig(380 + half + 74, 66, 0.95, t.leaf, true))
@@ -147,6 +151,37 @@ function slip(index) {
   c.raw(`<circle cx="29" cy="9" r="5" fill="#b0573a" stroke="#6e3322" stroke-width="1.4"/>`)
   c.text('display', number(index), 29, 44, 24, '#4a2a1c')
   c.raw(stroke('M17 52Q24 55 29 52T41 53', '#a8813f', 1.3) + star(29, 60, 3, '#b0573a') + '</g></g>')
+  return c.toString()
+}
+
+// the colophon's paper keeps its own colours, so one file reads on both themes
+const paper = { sheet: '#f6e7c6', edge: '#c9a464', ink: '#4b2a63', terracotta: '#a34a2f' }
+
+/** The torn head of the cat's note, with its title. */
+function noteHead() {
+  const c = canvas(420, 76)
+  c.raw(`<path d="M8 16L40 9L86 13L131 6L188 11L240 7L295 12L342 6L384 11L412 8L409 34L413 58L410 74H10L7 52L11 34Z" fill="${paper.sheet}" stroke="${paper.edge}" stroke-width="1.6" stroke-linejoin="round"/>`)
+  c.text('display', 'A note from my cat', 210, 48, 30, paper.ink)
+  c.raw(stroke('M120 62Q160 68 200 62M220 62Q262 56 300 63', paper.edge, 1.5) + star(210, 62, 6, paper.terracotta) + star(46, 40, 6, paper.edge) + star(374, 40, 6, paper.edge))
+  return c.toString()
+}
+
+/** The torn foot of the same sheet. */
+function noteFoot() {
+  const c = canvas(420, 30)
+  c.raw(`<path d="M10 2H410L413 14L408 22L374 27L322 21L268 28L214 22L160 27L104 21L52 26L11 20L7 12Z" fill="${paper.sheet}" stroke="${paper.edge}" stroke-width="1.6" stroke-linejoin="round"/>`)
+  c.raw(stroke('M120 11Q165 15 210 11T300 11', paper.edge, 1.3))
+  return c.toString()
+}
+
+/** A rubber stamp with a paw, on its own so it can be animated later. */
+function pawStamp() {
+  const c = canvas(84, 84)
+  const red = paper.terracotta
+  c.raw(`<g transform="rotate(-12 42 42)" opacity="0.92"><circle cx="42" cy="42" r="38" fill="none" stroke="${red}" stroke-width="3" stroke-dasharray="52 3 31 2 66 4"/><circle cx="42" cy="42" r="31" fill="none" stroke="${red}" stroke-width="1.2" stroke-dasharray="4 3"/>`)
+  c.raw(`<path d="M42 41C51 41 60 53 56 61C52 67 47 60 42 60C37 60 32 67 28 61C24 53 33 41 42 41Z" fill="${red}"/>`)
+  for (const [x, y, angle] of [[25, 40, -28], [35, 29, -9], [49, 29, 9], [59, 40, 28]]) c.raw(`<ellipse cx="${x}" cy="${y}" rx="5.4" ry="7.2" transform="rotate(${angle} ${x} ${y})" fill="${red}"/>`)
+  c.raw('</g>')
   return c.toString()
 }
 
@@ -287,6 +322,61 @@ ${rows.join('\n')}
 `
 }
 
+/** Behind the code: the five practices as a native list. */
+export function codeMarkdown() {
+  return `${heading('assets/editorial', titles.find((t) => t.id === 'code'))}
+
+${closing.practices.map(([lead, rest]) => `- **${lead}**${rest}`).join('\n')}
+
+${ornamentTag('assets/editorial', 'flourish')}`
+}
+export const withCode = block('code', codeMarkdown)
+
+/** The call to write, then the cat's note: paper head and foot around native words. */
+export function closingMarkdown() {
+  const base = 'assets/editorial/closing'
+  const centred = (content) => `<p align="center">${content}</p>`
+  return [
+    heading('assets/editorial', titles.find((t) => t.id === 'contact')),
+    centred(closing.links.map(([label, url]) => `<a href="${url}">${label}</a>`).join(' &nbsp;·&nbsp; ')),
+    `<h3 align="center"><picture><img src="${base}/note-head.svg" alt="A note from my cat"></picture></h3>`,
+    centred(`<strong>${closing.inspection}</strong>`),
+    centred(closing.note),
+    centred(`<em>${closing.signature}</em>`),
+    centred(`<picture><img src="${base}/paw-stamp.svg" alt=""></picture><br>\n${closing.approval}`),
+    centred(`<picture><img src="${base}/note-foot.svg" alt=""></picture>`),
+    centred(`<picture><img src="${SITTING}" width="170" alt="${closing.cat}"></picture>`),
+  ].join('\n\n')
+}
+export const withClosing = block('closing', closingMarkdown)
+
+/** The alternative for the note: the whole sheet drawn, its words only in the alt text. */
+function noteAlternative() {
+  return `<!-- Generated by scripts/editorial/generate.mjs. Do not edit by hand. -->
+# A note from my cat: compositions compared
+
+The [profile README](../../README.md) uses native words between the torn head and foot of a sheet. GitHub offers no way to put native text on a paper background.
+
+## The whole sheet as one image
+
+The words sit on the paper, but the page search cannot find them.
+
+<p align="center"><img src="note-sheet.svg" alt="A note from my cat. ${closing.inspection}. ${closing.note} ${closing.signature}. ${closing.approval}"></p>
+`
+}
+
+function noteSheet() {
+  const c = canvas(420, 300)
+  c.raw(`<path d="M8 16L86 13L188 11L295 12L412 8L409 90L413 180L409 282L374 290L268 291L160 290L52 289L10 284L7 180L11 90Z" fill="${paper.sheet}" stroke="${paper.edge}" stroke-width="1.6" stroke-linejoin="round"/>`)
+  c.text('display', 'A note from my cat', 210, 52, 30, paper.ink)
+  c.text('display', closing.inspection, 210, 90, 17, paper.terracotta)
+  for (const [i, line] of wrap('body', closing.note, 340, 20).entries()) c.text('body', line, 210, 126 + i * 26, 20, '#3a2418')
+  c.text('body', closing.signature, 210, 196, 20, paper.ink)
+  c.text('body', closing.approval, 210, 268, 18, paper.ink)
+  c.raw(star(70, 236, 6, paper.edge) + star(350, 236, 6, paper.edge) + sprig(330, 262, 0.8, '#76955f'))
+  return c.toString()
+}
+
 export const START = '<!-- editorial:opening, generated by scripts/editorial/generate.mjs -->'
 export const END = '<!-- /editorial:opening -->'
 
@@ -347,6 +437,11 @@ export function build() {
   }
   technicalLibrary.notes.forEach((_, i) => (files[`assets/editorial/library/note-${number(i)}.svg`] = slip(i)))
   files['docs/previews/library-layouts.md'] = noteColumns()
+  files['assets/editorial/closing/note-head.svg'] = noteHead()
+  files['assets/editorial/closing/note-foot.svg'] = noteFoot()
+  files['assets/editorial/closing/paw-stamp.svg'] = pawStamp()
+  files['docs/previews/note-sheet.svg'] = noteSheet()
+  files['docs/previews/colophon-layouts.md'] = noteAlternative()
   files['docs/previews/foundation.md'] = preview()
   files['docs/previews/impact-layouts.md'] = layouts()
   return files
@@ -357,6 +452,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     mkdirSync(dirname(path), { recursive: true })
     writeFileSync(path, content)
   }
-  writeFileSync('README.md', withLibrary(withBookshelf(withOpening(readFileSync('README.md', 'utf8').replaceAll('\r\n', '\n')))))
+  writeFileSync('README.md', withClosing(withCode(withLibrary(withBookshelf(withOpening(readFileSync('README.md', 'utf8').replaceAll('\r\n', '\n')))))))
   console.log('generated', Object.keys(build()).length, 'files and the README blocks')
 }
