@@ -15,9 +15,12 @@ const stroke = (d, colour, width = 1.8) => `<path d="${d}" fill="none" stroke="$
 const underline = (t, cx, y, half) =>
   stroke(`M${cx - half} ${y}Q${cx - half * 0.42} ${y + 7} ${cx - 10} ${y}M${cx + 10} ${y}Q${cx + half * 0.5} ${y - 6} ${cx + half} ${y + 2}`, t.gold) + star(cx, y, 7, t.terracotta)
 
-/** Two lines of similar length, so no word is left alone on the second one. */
+/** Breaks after a comma, otherwise into two lines of similar length. */
 export function balance(text, size, limit) {
   if (measure('display', text, size) <= limit) return [text]
+  // a comma is where a reader would break the line
+  const clauses = text.split(', ')
+  if (clauses.length === 2) return [clauses[0] + ',', clauses[1]]
   const words = text.split(' ')
   const splits = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')])
   const widest = (lines) => Math.max(...lines.map((line) => measure('display', line, size)))

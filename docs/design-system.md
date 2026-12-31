@@ -103,3 +103,16 @@ Kept until the final approval. Do not delete before then.
 - `projects/howler.webp`: a white shape below the bottom edge of the book.
 - `rodolfo/curious.webp` and `books.webp`: small cream patches between leaves, visible in dark mode.
 - `rodolfo/footer.gif`: the tail movement is very subtle.
+
+## Editorial edition (G7.7.2)
+
+Built section by section next to the G7.6 composition, which stays in `README.md` until the new sections are approved.
+
+| What | Where |
+| --- | --- |
+| Words and anchors of the titles | `scripts/data.mjs` (`titles`) |
+| Colours | `scripts/tokens.mjs` (`editorial`) |
+| Titles, ornaments, shelves | `scripts/editorial/generate.mjs` → `assets/editorial/` |
+| Proof page | `docs/previews/foundation.md` |
+
+`node scripts/editorial/generate.mjs` rebuilds all of it. A title is an `h2` holding one image whose `alt` is the title, preceded by `<a name>`: GitHub derives no usable anchor from an image. Backgrounds are transparent. Status and measurements: `editorial-foundation.md`.
