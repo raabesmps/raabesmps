@@ -7,8 +7,8 @@ import { canvas, grain, measure, sprig, star, wrap } from './type.mjs'
 export const root = 'prototypes/g77'
 
 export const themes = {
-  light: { heading: '#54236d', gold: '#a8813f', terracotta: '#b0573a', leaf: '#5d7a4f', speckle: '#f6e9d0', wood: '#8a5a3b', woodLine: '#6b412a', bookmark: '#59306d', bookmarkInk: '#fff0d6', bookmarkGold: '#d8b785', cord: '#b0573a' },
-  dark: { heading: '#f4ddbe', gold: '#d8b785', terracotta: '#e08a6a', leaf: '#9bbd88', speckle: '#8a6a3c', wood: '#7a5138', woodLine: '#b58a62', bookmark: '#4b2a63', bookmarkInk: '#fff0d6', bookmarkGold: '#d8b785', cord: '#e08a6a' },
+  light: { heading: '#54236d', gold: '#a8813f', goldText: '#86661f', terracotta: '#b0573a', leaf: '#5d7a4f', speckle: '#f6e9d0', wood: '#8a5a3b', woodLine: '#6b412a', bookmark: '#59306d', bookmarkInk: '#fff0d6', bookmarkGold: '#d8b785', cord: '#b0573a' },
+  dark: { heading: '#f4ddbe', gold: '#d8b785', goldText: '#d8b785', terracotta: '#e08a6a', leaf: '#9bbd88', speckle: '#8a6a3c', wood: '#7a5138', woodLine: '#b58a62', bookmark: '#4b2a63', bookmarkInk: '#fff0d6', bookmarkGold: '#d8b785', cord: '#e08a6a' },
 }
 export const volumes = [
   { id: 'mes-certo', volume: 'VOL. I', colour: { light: '#2f6b4a', dark: '#8fd3a8' }, links: [['Live demo', 'https://mes-certo.aquifunciona.dev.br'], ['Showcase repository', 'https://github.com/raabesmps/mes-certo']], shot: 'Mês Certo showing the best months for hiking in Paraty' },
@@ -61,7 +61,7 @@ function volumeArt(v, theme, left = false) {
   const at = (width) => (left ? 2 + width / 2 : 150)
   const label = at(measure('mono', v.volume, 13) + 40)
   const name = at(measure('display', v.name, 32))
-  c.text('mono', v.volume, label, 18, 13, t.gold, 'middle')
+  c.text('mono', v.volume, label, 18, 13, t.goldText, 'middle')
   const reach = measure('mono', v.volume, 13) / 2 + 15
   c.raw(star(label - reach, 13, 5, t.gold) + star(label + reach, 13, 5, t.gold))
   c.text('display', v.name, name, 56, 32, v.colour[theme], 'middle')
@@ -139,6 +139,7 @@ function pages() {
 > G7.7.1 proof of viability. This is not the profile page.
 > [Composition alternatives](alternatives.md) · [Motion tests](motion.md) · [Report](REPORT.md)
 
+<a name="bookshelf"></a>
 <h2 align="center">${titleTag}</h2>
 
 Native heading, for comparison:

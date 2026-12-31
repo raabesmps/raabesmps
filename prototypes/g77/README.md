@@ -2,6 +2,7 @@
 > G7.7.1 proof of viability. This is not the profile page.
 > [Composition alternatives](alternatives.md) · [Motion tests](motion.md) · [Report](REPORT.md)
 
+<a name="bookshelf"></a>
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/title-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/title-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/title-dark.svg"><img src="assets/title-light.svg" alt="The Developer’s Bookshelf"></picture></h2>
 
 Native heading, for comparison:
