@@ -6,10 +6,21 @@ export const metrics = [
 ]
 
 export const projects = [
-  { id: 'mes-certo', name: 'Mês Certo', identity: 'travel', text: 'A data-driven travel planning plugin: best month to go, attractions, map and itinerary.', tech: ['PHP', 'WordPress', 'React', 'PHPUnit'] },
-  { id: 'howler', name: 'Howler', identity: 'letter', text: 'Ephemeral voice messages through single-use links, handling concurrency, tokens and AI integrations.', tech: ['Laravel', 'Vue.js', 'TypeScript', 'PostgreSQL'] },
-  { id: 'erilea', name: 'Erilea Map', identity: 'atlas', text: 'An interactive fantasy map with navigation designed to avoid spoilers, cartography, rendering and automated tests.', tech: ['Vue.js', 'TypeScript', 'Leaflet'] },
-  { id: 'divino', name: 'Divino', identity: 'agents', note: 'Personal, private project', text: 'A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval.', tech: ['HTML', 'JavaScript'] },
+  { id: 'mes-certo', name: 'Mês Certo',
+    links: [['Live demo', 'https://mes-certo.aquifunciona.dev.br'], ['Showcase repository', 'https://github.com/raabesmps/mes-certo']],
+    cover: 'Book cover with a travel photo, pink flowers and a compass',
+    screenshot: 'Mês Certo showing the best months for hiking in Paraty', identity: 'travel', text: 'A data-driven travel planning plugin: best month to go, attractions, map and itinerary.', tech: ['PHP', 'WordPress', 'React', 'PHPUnit'] },
+  { id: 'howler', name: 'Howler',
+    links: [['Live demo', 'https://howler.aquifunciona.dev.br'], ['Source code', 'https://github.com/raabesmps/howler']],
+    cover: 'Book cover with an envelope closed by a paw wax seal',
+    screenshot: 'Six Howler screens, from writing the message to the envelope burning', identity: 'letter', text: 'Ephemeral voice messages through single-use links, handling concurrency, tokens and AI integrations.', tech: ['Laravel', 'Vue.js', 'TypeScript', 'PostgreSQL'] },
+  { id: 'erilea', name: 'Erilea Map',
+    links: [['Live demo', 'https://demo-erilea.aquifunciona.dev.br'], ['Source code', 'https://github.com/raabesmps/erilea-map'], ['Devlog', 'https://erilea.aquifunciona.dev.br']],
+    cover: 'Book cover with a fantasy map scroll and a compass',
+    screenshot: 'Erilea Map on desktop, with the book selector and journey routes', identity: 'atlas', text: 'An interactive fantasy map with navigation designed to avoid spoilers, cartography, rendering and automated tests.', tech: ['Vue.js', 'TypeScript', 'Leaflet'] },
+  { id: 'divino', name: 'Divino',
+    links: [],
+    cover: 'Book cover with a monitor showing connected robots, a cup and books', identity: 'agents', note: 'Personal, private project', text: 'A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval.', tech: ['HTML', 'JavaScript'] },
 ]
 
 export const core = [

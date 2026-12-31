@@ -42,11 +42,24 @@ test('the banner follows the colour scheme and keeps a light fallback', () => {
   assert.match(readme, /<img src="assets\/banners\/hero-light\.webp"[^>]+alt="Raabe Sampaio/)
 })
 
-test('each card says in its alt text what it draws', () => {
-  for (const project of projects) {
-    const alt = readme.match(new RegExp(`project-cards/${project.id}-light\\.svg" alt="([^"]+)"`))?.[1]
-    for (const text of [project.name, project.text, ...project.tech]) assert.ok(alt?.includes(text), `${project.id}: ${text}`)
-  }
+const shelf = readme.split('<!-- editorial:bookshelf,')[1].split('<!-- /editorial:bookshelf -->')[0]
+const volumes = shelf.split('<br clear="all">').slice(0, -1)
+
+test('the bookshelf writes each project as native text, in the approved order', () => {
+  assert.equal(volumes.length, projects.length)
+  projects.forEach((project, i) => {
+    assert.ok(volumes[i].includes(`<p align="center">${project.name}. ${project.text}</p>`), project.id)
+    assert.ok(volumes[i].includes(project.tech.join(' · ')), project.id)
+    assert.ok(volumes[i].includes(`alt="${project.name}"></picture></h3>`), project.id)
+    for (const [label, url] of project.links) assert.ok(volumes[i].includes(`<a href="${url}">${label}</a>`), url)
+  })
+})
+
+test('the covers alternate sides without tables, and the private project has no links', () => {
+  assert.deepEqual(volumes.map((v) => v.match(/ align="(left|right)"/)[1]), ['left', 'right', 'left', 'right'])
+  assert.doesNotMatch(shelf, /<table/)
+  assert.match(volumes[3], /Private project/)
+  assert.doesNotMatch(volumes[3], /<a href|<details/)
 })
 
 test('the text version of the library lists everything on the panel', () => {

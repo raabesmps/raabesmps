@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 import { titles } from '../scripts/data.mjs'
-import { balance, build, withOpening } from '../scripts/editorial/generate.mjs'
+import { balance, build, withBookshelf, withOpening } from '../scripts/editorial/generate.mjs'
 import { families } from '../scripts/editorial/type.mjs'
 import { editorial } from '../scripts/tokens.mjs'
 import { MAX_ASSET } from '../scripts/validate-readme.mjs'
@@ -78,15 +78,17 @@ const readme = read('README.md')
 
 test('opening: the README carries what the generator writes', () => assert.equal(withOpening(readme), readme))
 
+test('bookshelf: the README carries what the generator writes', () => assert.equal(withBookshelf(readme), readme))
+
 test('opening: one main heading, then second level sections in order', () => {
-  const top = readme.split('## Selected projects')[0]
+  const top = readme.split('<!-- editorial:bookshelf,')[0]
   assert.equal(top.match(/<h1\b/g).length, 1)
   assert.match(top, /<h1 align="center"><picture>.*alt="Raabe Sampaio, Full Stack Developer\./)
   assert.deepEqual([...top.matchAll(/<h2 [^>]*>.*?alt="([^"]+)"/g)].map(([, alt]) => alt), ['Hello, curious human.', 'Professional impact'])
 })
 
 test('opening: markers are decorative and each result is a native caption', () => {
-  const impact = readme.split('name="professional-impact"')[1].split('## Selected projects')[0]
+  const impact = readme.split('name="professional-impact"')[1].split('<!-- editorial:bookshelf,')[0]
   const images = [...impact.matchAll(/<img src="assets\/editorial\/markers\/[^>]+>/g)]
   assert.equal(images.length, 3)
   for (const [tag] of images) assert.match(tag, /alt=""/)
