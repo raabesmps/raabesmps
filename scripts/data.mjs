@@ -26,3 +26,13 @@ export const shelves = [
   { icon: 'delivery', name: 'Infrastructure & Delivery', tech: ['AWS', 'Docker', 'GitHub Actions', 'GitLab CI/CD', 'Azure DevOps'] },
   { icon: 'testing', name: 'Testing & Observability', tech: ['PHPUnit', 'Vitest', 'Playwright', 'Grafana', 'Sentry'] },
 ]
+
+/** Section titles of the editorial edition. `anchor` is set by hand: GitHub derives none from an image. */
+export const titles = [
+  { id: 'hello', anchor: 'hello', text: 'Hello, curious human.' },
+  { id: 'impact', anchor: 'professional-impact', text: 'Professional impact' },
+  { id: 'bookshelf', anchor: 'bookshelf', text: 'The Developer’s Bookshelf' },
+  { id: 'library', anchor: 'technical-library', text: 'The Technical Library' },
+  { id: 'code', anchor: 'behind-the-code', text: 'Behind the code' },
+  { id: 'note', anchor: 'note-from-my-cat', text: 'A note from my cat' },
+]

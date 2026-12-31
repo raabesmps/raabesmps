@@ -63,7 +63,7 @@ Project cards sit inside one-cell tables floated with `align="left"`: two per ro
 - No essential information only in an image.
 - Buttons are never drawn inside an SVG; links are native.
 - No remote images, rendering services, scripts or external CSS.
-- Budget: 500 KB per file, 2 MB referenced by the README. Current total is close to the limit (see `visual-qa.md`).
+- Budget (D11.4): 500,000 bytes per file, 4,000,000 bytes referenced by the README, 1,500,000 bytes transferred per cold visit.
 - The only motion is the finite footer GIF, replaced by a still under `prefers-reduced-motion: reduce`.
 
 ## What GitHub renders (observed on 2026-12-29)

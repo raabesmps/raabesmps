@@ -1,8 +1,8 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
-export const MAX_ASSET = 500 * 1024
-export const MAX_TOTAL = 2 * 1024 * 1024
+export const MAX_ASSET = 500_000
+export const MAX_TOTAL = 4_000_000
 
 /** GitHub-style anchor for a heading. */
 const slug = (text) => text.trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-')

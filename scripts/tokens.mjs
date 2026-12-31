@@ -16,3 +16,9 @@ export const brands = {
   vue: { light: '#2e8b62', dark: '#5cd6a0' },
   typescript: { light: '#2a67ab', dark: '#6fb0f5' },
 }
+
+/** Editorial edition: ink, aged gold, terracotta and leaf. No backgrounds, so GitHub's own theme shows through. */
+export const editorial = {
+  light: { heading: '#54236d', gold: '#a8813f', terracotta: '#b0573a', leaf: '#5d7a4f', speckle: '#f6e9d0', wood: '#8a5a3b', woodLine: '#6b412a', page: '#ffffff' },
+  dark: { heading: '#f4ddbe', gold: '#d8b785', terracotta: '#e08a6a', leaf: '#9bbd88', speckle: '#8a6a3c', wood: '#7a5138', woodLine: '#b58a62', page: '#0d1117' },
+}
