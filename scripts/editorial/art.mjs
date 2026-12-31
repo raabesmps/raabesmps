@@ -34,3 +34,39 @@ for (const { name, seed, box: [left, top, right, bottom] } of patches) {
 }
 mkdirSync('assets/editorial/art', { recursive: true })
 await sharp(data, { raw: info }).webp({ quality: 90, alphaQuality: 100 }).toFile(CLEANED)
+
+export const LIBRARIAN = 'assets/editorial/art/books.webp'
+/** Boxes of the librarian cat drawing where only paper is pale: the floor wash and the gaps behind the leaves. */
+export const washes = [[0, 217, 359, 249], [0, 192, 97, 249], [46, 50, 76, 74], [88, 48, 106, 68], [64, 115, 82, 132]]
+const isWash = (r, g, b) => r > 165 && g > 125 && b > 88 && r - g < 75
+
+const library = await sharp('assets/rodolfo/books.webp').ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+let washed = 0
+for (const [left, top, right, bottom] of washes) {
+  for (let y = top; y <= bottom; y++) {
+    for (let x = left; x <= right; x++) {
+      const i = (y * library.info.width + x) * 4
+      if (!library.data[i + 3] || !isWash(library.data[i], library.data[i + 1], library.data[i + 2])) continue
+      library.data[i + 3] = 0
+      washed++
+    }
+  }
+}
+// the floor wash also has darker strips: clear what touches the transparent area, stopping at any outline
+const { width, height } = library.info
+const floor = (i) => library.data[i] > 125 && library.data[i + 1] > 90 && library.data[i + 2] > 70 && library.data[i] >= library.data[i + 1] && library.data[i] - library.data[i + 1] < 80
+const pending = []
+for (let y = 196; y < height; y++) for (let x = 0; x < width; x++) if (!library.data[(y * width + x) * 4 + 3]) pending.push([x, y])
+while (pending.length) {
+  const [x, y] = pending.pop()
+  for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+    if (nx < 0 || nx >= width || ny < 196 || ny >= height) continue
+    const i = (ny * width + nx) * 4
+    if (!library.data[i + 3] || !floor(i)) continue
+    library.data[i + 3] = 0
+    washed++
+    pending.push([nx, ny])
+  }
+}
+console.log('librarian wash', washed, 'pixels')
+await sharp(library.data, { raw: library.info }).webp({ quality: 90, alphaQuality: 100 }).toFile(LIBRARIAN)

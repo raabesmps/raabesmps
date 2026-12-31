@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { core, projects, shelves } from '../scripts/data.mjs'
+import { projects, technicalLibrary } from '../scripts/data.mjs'
 import { MAX_ASSET, validate } from '../scripts/validate-readme.mjs'
 
 const readme = readFileSync('README.md', 'utf8')
@@ -62,8 +62,13 @@ test('the covers alternate sides without tables, and the private project has no 
   assert.doesNotMatch(volumes[3], /<a href|<details/)
 })
 
-test('the text version of the library lists everything on the panel', () => {
-  for (const name of [...core.map((c) => c.name), ...shelves.flatMap((s) => [s.name, ...s.tech])]) assert.ok(readme.includes(name), name)
+test('the library writes the favourites and the five numbered notes as native text', () => {
+  const block = readme.split('<!-- editorial:library,')[1].split('<!-- /editorial:library -->')[0]
+  assert.ok(block.includes(`<p align="center">${technicalLibrary.volumes.join(' · ')}</p>`))
+  technicalLibrary.notes.forEach(({ title, tech }, i) => {
+    assert.ok(block.includes(`<h3>0${i + 1} — ${title.replaceAll('&', '&amp;')}</h3>\n<p>${tech.join(' · ')}<br clear="left"></p>`), title)
+  })
+  assert.doesNotMatch(block, /<table|<details|badge/)
 })
 
 test('the Portuguese version stays collapsed and unillustrated', () => {

@@ -38,6 +38,18 @@ export const shelves = [
   { icon: 'testing', name: 'Testing & Observability', tech: ['PHPUnit', 'Vitest', 'Playwright', 'Grafana', 'Sentry'] },
 ]
 
+/** The Technical Library of the editorial edition, as approved in G7.7.2-D. */
+export const technicalLibrary = {
+  volumes: ['PHP', 'Laravel', 'Vue.js', 'TypeScript'],
+  notes: [
+    { title: 'Backend & Data', tech: ['Python', 'REST', 'GraphQL', 'PostgreSQL', 'MySQL', 'SQL Server', 'Redis'] },
+    { title: 'Frontend', tech: ['JavaScript', 'Nuxt', 'React', 'Tailwind CSS'] },
+    { title: 'Architecture & Messaging', tech: ['DDD', 'SOLID', 'RabbitMQ', 'AWS SQS'] },
+    { title: 'Infrastructure & Delivery', tech: ['AWS', 'Docker', 'GitLab CI/CD', 'GitHub Actions', 'Azure DevOps'] },
+    { title: 'Testing & Observability', tech: ['PHPUnit', 'Vitest', 'Playwright', 'Grafana', 'Sentry'] },
+  ],
+}
+
 /** Section titles of the editorial edition. `anchor` is set by hand: GitHub derives none from an image. */
 export const titles = [
   { id: 'hello', anchor: 'hello', text: 'Hello, curious human.' },

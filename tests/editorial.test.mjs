@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 import { titles } from '../scripts/data.mjs'
-import { balance, build, withBookshelf, withOpening } from '../scripts/editorial/generate.mjs'
+import { balance, build, withBookshelf, withLibrary, withOpening } from '../scripts/editorial/generate.mjs'
 import { families } from '../scripts/editorial/type.mjs'
 import { editorial } from '../scripts/tokens.mjs'
 import { MAX_ASSET } from '../scripts/validate-readme.mjs'
@@ -77,6 +77,8 @@ test('editorial: narrow titles fit and leave no word alone', () => {
 const readme = read('README.md')
 
 test('opening: the README carries what the generator writes', () => assert.equal(withOpening(readme), readme))
+
+test('library: the README carries what the generator writes', () => assert.equal(withLibrary(readme), readme))
 
 test('bookshelf: the README carries what the generator writes', () => assert.equal(withBookshelf(readme), readme))
 
