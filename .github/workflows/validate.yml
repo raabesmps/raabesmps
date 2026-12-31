@@ -2,7 +2,7 @@ name: validate
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, feat/profile-readme-g77-poc]
 permissions:
   contents: read
 jobs:
