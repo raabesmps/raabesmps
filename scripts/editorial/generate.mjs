@@ -371,9 +371,9 @@ function noteSheet() {
   c.text('display', 'A note from my cat', 210, 52, 30, paper.ink)
   c.text('display', closing.inspection, 210, 90, 17, paper.terracotta)
   for (const [i, line] of wrap('body', closing.note, 340, 20).entries()) c.text('body', line, 210, 126 + i * 26, 20, '#3a2418')
-  c.text('body', closing.signature, 210, 196, 20, paper.ink)
+  c.text('body', closing.signature, 210, 218, 20, paper.ink)
   c.text('body', closing.approval, 210, 268, 18, paper.ink)
-  c.raw(star(70, 236, 6, paper.edge) + star(350, 236, 6, paper.edge) + sprig(330, 262, 0.8, '#76955f'))
+  c.raw(star(70, 242, 6, paper.edge) + star(350, 242, 6, paper.edge) + sprig(330, 262, 0.8, '#76955f'))
   return c.toString()
 }
 
