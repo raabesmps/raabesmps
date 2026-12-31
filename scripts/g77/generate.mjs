@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { metrics, projects } from '../data.mjs'
-import { canvas, grain, sprig, star, wrap } from './type.mjs'
+import { canvas, grain, measure, sprig, star, wrap } from './type.mjs'
 
 export const root = 'prototypes/g77'
 
@@ -55,13 +55,17 @@ export function bookmarkArt(theme, { angle = 0, animated = false } = {}) {
   return c.toString(style)
 }
 
-function volumeArt(v, theme) {
+function volumeArt(v, theme, left = false) {
   const t = themes[theme]
   const c = canvas(300, 74)
-  c.text('mono', v.volume, 150, 18, 13, t.gold, 'middle')
-  c.raw(star(98, 13, 5, t.gold) + star(202, 13, 5, t.gold))
-  c.text('display', v.name, 150, 56, 32, v.colour[theme], 'middle')
-  c.raw(`<path d="M112 68Q150 73 188 67" fill="none" stroke="${v.colour[theme]}" stroke-width="1.6" stroke-linecap="round"/>`)
+  const at = (width) => (left ? 2 + width / 2 : 150)
+  const label = at(measure('mono', v.volume, 13) + 40)
+  const name = at(measure('display', v.name, 32))
+  c.text('mono', v.volume, label, 18, 13, t.gold, 'middle')
+  const reach = measure('mono', v.volume, 13) / 2 + 15
+  c.raw(star(label - reach, 13, 5, t.gold) + star(label + reach, 13, 5, t.gold))
+  c.text('display', v.name, name, 56, 32, v.colour[theme], 'middle')
+  c.raw(`<path d="M${name - 38} 68Q${name} 73 ${name + 38} 67" fill="none" stroke="${v.colour[theme]}" stroke-width="1.6" stroke-linecap="round"/>`)
   return c.toString()
 }
 
@@ -82,7 +86,10 @@ export function build() {
     files[`assets/title-${theme}-narrow.svg`] = titleArt(theme, true)
     files[`assets/bookmark-${theme}.svg`] = bookmarkArt(theme)
     files[`assets/bookmark-${theme}-motion.svg`] = bookmarkArt(theme, { animated: true })
-    for (const v of volumes) files[`assets/volume-${v.id}-${theme}.svg`] = volumeArt(v, theme)
+    for (const v of volumes) {
+      files[`assets/volume-${v.id}-${theme}.svg`] = volumeArt(v, theme)
+      files[`assets/volume-${v.id}-left-${theme}.svg`] = volumeArt(v, theme, true)
+    }
     files[`assets/shelf-${theme}.svg`] = shelfArt(theme, 300)
     files[`assets/shelf-wide-${theme}.svg`] = shelfArt(theme, 760)
   }
@@ -170,7 +177,7 @@ ${volumes.map((v) => `**${v.name}.** ${v.text} ${v.tech.join(' · ')}. ${v.links
 
 ${volumes.map((v) => `${cssCover(v)}
 
-${heading(v)}
+${heading(v).replace(`volume-${v.id}-dark`, `volume-${v.id}-left-dark`).replace(`volume-${v.id}-light`, `volume-${v.id}-left-light`)}
 
 ${v.text}
 

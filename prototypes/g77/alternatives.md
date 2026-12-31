@@ -18,7 +18,7 @@ Option A, floated one-cell tables, is the one in [the proof](README.md).
 
 <picture><source media="(max-width: 600px)" srcset="../../assets/projects/mes-certo.webp 1.6x"><source media="(min-width: 601px)" srcset="../../assets/projects/mes-certo.webp 3.2x"><img src="../../assets/projects/mes-certo.webp" align="left" hspace="12" alt="Illustrated cover for Mês Certo"></picture>
 
-<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/volume-mes-certo-dark.svg"><img src="assets/volume-mes-certo-light.svg" width="300" alt="Mês Certo, volume I"></picture></h3>
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/volume-mes-certo-left-dark.svg"><img src="assets/volume-mes-certo-left-light.svg" width="300" alt="Mês Certo, volume I"></picture></h3>
 
 A data-driven travel planning plugin: best month to go, attractions, map and itinerary.
 
@@ -38,7 +38,7 @@ A data-driven travel planning plugin: best month to go, attractions, map and iti
 
 <picture><source media="(max-width: 600px)" srcset="../../assets/projects/howler.webp 1.6x"><source media="(min-width: 601px)" srcset="../../assets/projects/howler.webp 3.2x"><img src="../../assets/projects/howler.webp" align="left" hspace="12" alt="Illustrated cover for Howler"></picture>
 
-<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/volume-howler-dark.svg"><img src="assets/volume-howler-light.svg" width="300" alt="Howler, volume II"></picture></h3>
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/volume-howler-left-dark.svg"><img src="assets/volume-howler-left-light.svg" width="300" alt="Howler, volume II"></picture></h3>
 
 Ephemeral voice messages through single-use links, handling concurrency, tokens and AI integrations.
 
