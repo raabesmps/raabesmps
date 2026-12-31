@@ -1,9 +1,10 @@
 // Editorial foundation: section titles, ornaments, shelves and the page that shows them.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { titles } from '../data.mjs'
-import { editorial } from '../tokens.mjs'
+import { metrics, opening, titles } from '../data.mjs'
+import { editorial, markers } from '../tokens.mjs'
+import { CLEANED } from './art.mjs'
 import { canvas, measure, sprig, star } from './type.mjs'
 
 /** Widths at which a picture swaps to the narrow drawing. */
@@ -47,12 +48,14 @@ function title(text, theme, narrow) {
   return c.toString()
 }
 
+const shelfShapes = (t, width) =>
+  `<path d="M6 12Q${width / 3} 9 ${width / 2} 12T${width - 6} 11L${width - 8} 24Q${width / 2} 27 8 23Z" fill="${t.wood}"/>` +
+  stroke(`M14 17Q${width / 4} 15 ${width / 2.4} 18M${width / 2} 19Q${width * 0.7} 16 ${width - 40} 18M9 12Q${width / 2} 8 ${width - 8} 11`, t.woodLine, 1.2) +
+  sprig(width - 62, 21, 0.75, t.leaf) + star(24, 29, 4, t.gold)
+
 function shelf(theme, width) {
-  const t = editorial[theme]
   const c = canvas(width, 34)
-  c.raw(`<path d="M6 12Q${width / 3} 9 ${width / 2} 12T${width - 6} 11L${width - 8} 24Q${width / 2} 27 8 23Z" fill="${t.wood}"/>`)
-  c.raw(stroke(`M14 17Q${width / 4} 15 ${width / 2.4} 18M${width / 2} 19Q${width * 0.7} 16 ${width - 40} 18M9 12Q${width / 2} 8 ${width - 8} 11`, t.woodLine, 1.2))
-  c.raw(sprig(width - 62, 21, 0.75, t.leaf) + star(24, 29, 4, t.gold))
+  c.raw(shelfShapes(editorial[theme], width))
   return c.toString()
 }
 
@@ -72,6 +75,50 @@ function flourish(theme) {
   return c.toString()
 }
 
+/** Name and role for narrow columns, where the lettering on the banner is too small to read. */
+function identity(theme) {
+  const t = editorial[theme]
+  const c = canvas(320, 96)
+  c.text('display', 'Raabe Sampaio', 160, 34, 32, t.heading)
+  c.text('display', 'Full Stack Developer', 160, 62, 18, t.heading)
+  c.text('body', 'PHP  ·  Laravel  ·  Vue.js  ·  TypeScript', 160, 86, 15, t.heading)
+  return c.toString()
+}
+
+/** The curious cat and their books, resting on the illustrated shelf. */
+function vignette(theme) {
+  const t = editorial[theme]
+  const c = canvas(340, 196)
+  c.image(CLEANED, 50, 0, 240, 167)
+  c.raw(`<g transform="translate(0 144)">${shelfShapes(t, 340)}</g>`)
+  c.raw(sprig(6, 138, 0.8, t.leaf) + star(30, 70, 6, t.gold) + star(312, 44, 5, t.gold) + star(322, 118, 4, t.terracotta))
+  return c.toString()
+}
+
+/** A bookmark carrying only the number; the full result is the native caption beside it. */
+function marker(id, value, theme, narrow) {
+  const m = markers[theme]
+  const t = editorial[theme]
+  const shape = 'M14 34Q14 28 20 28L150 27Q157 27 157 34L158 250L86 222L13 251Z'
+  const drawing = [
+    `<path d="${shape}" fill="${m[id]}"/>`,
+    `<path d="M23 37L148 36L149 236L86 212L22 237Z" fill="none" stroke="${m.gold}" stroke-width="1.2" stroke-dasharray="14 2 40 3"/>`,
+    `<circle cx="86" cy="52" r="6" fill="none" stroke="${m.gold}" stroke-width="2"/>`,
+    star(46, 74, 5, m.gold) + star(127, 84, 7, m.gold) + star(116, 66, 3, m.gold),
+    stroke('M50 148Q70 154 86 148T122 149', m.gold, 1.6),
+    sprig(63, 188, 0.9, m.gold),
+    stroke('M86 52C88 16 118 2 148 12C178 22 178 66 178 112', t.terracotta, 3),
+    stroke('M178 114v30M173 114l-4 29M183 114l4 29', t.terracotta, 2.4),
+    `<circle cx="178" cy="112" r="6" fill="${t.gold}"/>`,
+  ].join('')
+  const c = narrow ? canvas(260, 190) : canvas(196, 262)
+  c.raw(narrow ? '<g transform="translate(61 2) scale(0.72)">' : '<g>')
+  c.raw(drawing)
+  c.text('display', value, 86, 130, 48, m.ink)
+  c.raw('</g>')
+  return c.toString()
+}
+
 // ---- references used by pages ----
 
 const picture = (path, alt, attributes = '') =>
@@ -85,6 +132,78 @@ export const heading = (base, { anchor, id, text }, level = 2) =>
   `<a name="${anchor}"></a>\n<h${level} align="center">${responsive(`${base}/titles/${id}`, text)}</h${level}>`
 export const shelfTag = (base) => `<p align="center">${responsive(`${base}/ornaments/shelf`, '', ' width="100%"')}</p>`
 export const ornamentTag = (base, name) => `<p align="center">${picture(`${base}/ornaments/${name}`, '')}</p>`
+
+/** Up to this width the profile column cannot hold three markers, nor make the banner legible. */
+export const COLUMN = 1011
+
+const themed = (path, alt, attributes = '') => picture(path, alt, attributes)
+const markerTag = (base, id, attributes = '') =>
+  `<picture><source media="(prefers-color-scheme: dark) and (max-width: ${COLUMN}px)" srcset="${base}/markers/${id}-dark-narrow.svg"><source media="(max-width: ${COLUMN}px)" srcset="${base}/markers/${id}-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="${base}/markers/${id}-dark.svg"><img src="${base}/markers/${id}-light.svg" alt=""${attributes}></picture>`
+const caption = (m) => `<b>${m.value}</b> ${m.text}`
+const escapeText = (text) => text.replaceAll("'", '&#39;')
+
+/** Banner to Professional impact, as it stands in the profile README. */
+export function openingMarkdown() {
+  const base = 'assets/editorial'
+  const byId = Object.fromEntries(titles.map((t) => [t.id, t]))
+  const narrowOnly = `<picture><source media="(prefers-color-scheme: dark) and (max-width: ${COLUMN}px)" srcset="${base}/opening/identity-dark.svg"><source media="(max-width: ${COLUMN}px)" srcset="${base}/opening/identity-light.svg"><img src="assets/components/header/blank.svg" alt=""></picture>`
+  return `<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banners/hero-dark.webp"><img src="assets/banners/hero-light.webp" width="100%" alt="${opening.identity}"></picture></h1>
+
+<p align="center">
+${narrowOnly}<br>
+${opening.links.map(([label, url]) => `<a href="${url}">${label}</a>`).join(' &nbsp;·&nbsp;\n')}
+</p>
+
+${heading(base, byId.hello)}
+
+${opening.paragraphs.map((p) => `<p>${escapeText(p)}</p>`).join('\n')}
+
+<p align="center"><em>${opening.note}</em></p>
+<p align="center">${opening.signature}<br>${themed(`${base}/ornaments/flourish`, '')}</p>
+
+<p align="center"><strong>${opening.availability}</strong><br>${opening.languages.map((l) => l.replaceAll(' ', '&nbsp;')).join(' · ')}</p>
+
+<p align="center">${themed(`${base}/opening/curious`, opening.cat)}</p>
+
+${heading(base, byId.impact)}
+
+<p align="center">
+${metrics.map((m) => markerTag(base, m.id)).join('\n')}
+</p>
+
+<p align="center">
+${metrics.map(caption).join('<br>\n')}
+</p>`
+}
+
+export const START = '<!-- editorial:opening, generated by scripts/editorial/generate.mjs -->'
+export const END = '<!-- /editorial:opening -->'
+
+/** The README with the generated opening in place; everything outside the markers is left as it is. */
+export function withOpening(readme) {
+  const [before, rest] = readme.split(START)
+  return `${before}${START}\n${openingMarkdown()}\n${END}${rest.split(END)[1]}`
+}
+
+/** The two compositions that pair each caption with its marker, for comparison. */
+function layouts() {
+  const base = '../../assets/editorial'
+  return `<!-- Generated by scripts/editorial/generate.mjs. Do not edit by hand. -->
+# Professional impact: compositions compared
+
+The [profile README](../../README.md) shows the three markers in a row with the captions under the row. GitHub offers no borderless container that could hold a caption under each one.
+
+## Caption under each marker
+
+One column at every width.
+
+${metrics.map((m) => `<p align="center">${markerTag(base, m.id)}<br>${caption(m)}</p>`).join('\n\n')}
+
+## Markers beside their captions, alternating
+
+${metrics.map((m, i) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${base}/markers/${m.id}-dark.svg"><img src="${base}/markers/${m.id}-light.svg" alt="" width="96" align="${i % 2 ? 'right' : 'left'}" hspace="12"></picture>\n\n<br>\n\n${caption(m)}\n\n<br clear="all">`).join('\n\n')}
+`
+}
 
 function preview() {
   const base = '../../assets/editorial'
@@ -111,12 +230,19 @@ export function build() {
       files[`assets/editorial/titles/${id}-${theme}.svg`] = title(text, theme, false)
       files[`assets/editorial/titles/${id}-${theme}-narrow.svg`] = title(text, theme, true)
     }
+    files[`assets/editorial/opening/identity-${theme}.svg`] = identity(theme)
+    files[`assets/editorial/opening/curious-${theme}.svg`] = vignette(theme)
+    for (const m of metrics) {
+      files[`assets/editorial/markers/${m.id}-${theme}.svg`] = marker(m.id, m.value, theme, false)
+      files[`assets/editorial/markers/${m.id}-${theme}-narrow.svg`] = marker(m.id, m.value, theme, true)
+    }
     files[`assets/editorial/ornaments/shelf-${theme}.svg`] = shelf(theme, 760)
     files[`assets/editorial/ornaments/shelf-${theme}-narrow.svg`] = shelf(theme, 340)
     files[`assets/editorial/ornaments/divider-${theme}.svg`] = divider(theme)
     files[`assets/editorial/ornaments/flourish-${theme}.svg`] = flourish(theme)
   }
   files['docs/previews/foundation.md'] = preview()
+  files['docs/previews/impact-layouts.md'] = layouts()
   return files
 }
 
@@ -125,5 +251,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     mkdirSync(dirname(path), { recursive: true })
     writeFileSync(path, content)
   }
-  console.log('generated', Object.keys(build()).length, 'files')
+  writeFileSync('README.md', withOpening(readFileSync('README.md', 'utf8').replaceAll('\r\n', '\n')))
+  console.log('generated', Object.keys(build()).length, 'files and the README opening')
 }

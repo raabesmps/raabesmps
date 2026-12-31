@@ -36,3 +36,18 @@ export const titles = [
   { id: 'code', anchor: 'behind-the-code', text: 'Behind the code' },
   { id: 'note', anchor: 'note-from-my-cat', text: 'A note from my cat' },
 ]
+
+/** The opening of the editorial edition. Approved wording: change only with approval. */
+export const opening = {
+  identity: 'Raabe Sampaio, Full Stack Developer. Backend systems, software architecture and integrations. PHP, Laravel, Vue.js and TypeScript.',
+  links: [['Portfolio', 'https://aquifunciona.dev.br'], ['LinkedIn', 'https://www.linkedin.com/in/ssampaior'], ['Email', 'mailto:raabesmps@gmail.com'], ['Português', '#versão-em-português']],
+  paragraphs: [
+    'I\'ve been developing software for nearly 10 years, working across payments, travel, social media and artificial intelligence.',
+    'In my spare time, I read fantasy, write, build side projects and turn fictional maps into interactive experiences.',
+  ],
+  note: 'I have a cat, an inconvenient sense of curiosity and a hard time keeping my hobbies code-free.',
+  signature: '— Raabe',
+  availability: 'Available for remote roles',
+  languages: ['Portuguese — Native', 'English — C2', 'Spanish — Intermediate'],
+  cat: 'A curious orange cat peeking over a pile of books',
+}

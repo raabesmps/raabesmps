@@ -22,3 +22,9 @@ export const editorial = {
   light: { heading: '#54236d', gold: '#a8813f', terracotta: '#b0573a', leaf: '#5d7a4f', speckle: '#f6e9d0', wood: '#8a5a3b', woodLine: '#6b412a', page: '#ffffff' },
   dark: { heading: '#f4ddbe', gold: '#d8b785', terracotta: '#e08a6a', leaf: '#9bbd88', speckle: '#8a6a3c', wood: '#7a5138', woodLine: '#b58a62', page: '#0d1117' },
 }
+
+/** Literary markers: one cover colour per result, cream ink and aged gold stitching. */
+export const markers = {
+  light: { payments: '#59306d', scheduling: '#8a3f2a', customers: '#365f53', ink: '#fff0d6', gold: '#d8b785' },
+  dark: { payments: '#4b2a63', scheduling: '#723422', customers: '#2c4e45', ink: '#fff0d6', gold: '#d8b785' },
+}

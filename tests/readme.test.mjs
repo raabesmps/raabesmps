@@ -12,9 +12,9 @@ test('the profile README passes validation', () => assert.deepEqual(validate(rea
 
 test('approved metrics appear in both languages', () => {
   for (const text of [
-    'alt="70% of new purchases via PIX and boleto."',
-    'alt="−60% in scheduling errors due to disconnected accounts."',
-    'alt="5K paying customers."',
+    '<b>70%</b> of new purchases via PIX and boleto.',
+    '<b>−60%</b> in scheduling errors due to disconnected accounts.',
+    '<b>5K</b> paying customers.',
     '**70%** das novas compras via PIX e boleto.',
     '**−60%** em erros de agendamento',
     '**5 mil** clientes pagantes.',

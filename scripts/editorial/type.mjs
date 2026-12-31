@@ -5,6 +5,7 @@ import opentype from 'opentype.js'
 /** Families of the editorial edition. Body and mono join when a component draws them. */
 export const families = {
   display: { package: '@fontsource/fraunces', file: 'fraunces-latin-700-normal.woff' },
+  body: { package: '@fontsource/source-sans-3', file: 'source-sans-3-latin-400-normal.woff' },
 }
 const loaded = new Map()
 function face(font) {
@@ -74,6 +75,9 @@ export function canvas(width, height) {
 
   return {
     raw: (markup) => body.push(markup),
+    /** Centred on x. */
+    text: (font, text, x, y, size, fill) => body.push(`<g fill="${fill}">${uses(font, text, x, y, size)}</g>`),
+    image: (path, x, y, w, h) => body.push(`<image x="${x}" y="${y}" width="${w}" height="${h}" href="data:image/webp;base64,${readFileSync(path).toString('base64')}"/>`),
     /** Centred lines `[text, x, y]` with the grain showing only inside the letters. */
     pressed: (lines, size, fill, speckle) => {
       const shapes = lines.map(([text, x, y]) => uses('display', text, x, y, size)).join('')
