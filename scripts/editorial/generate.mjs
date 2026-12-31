@@ -88,7 +88,7 @@ function identity(theme) {
 /** The curious cat and their books, resting on the illustrated shelf. */
 function vignette(theme) {
   const t = editorial[theme]
-  const c = canvas(340, 144, 36)
+  const c = canvas(340, 166, 14)
   c.image(CLEANED, 50, 0, 240, 167)
   c.raw(`<g transform="translate(0 144)">${shelfShapes(t, 340)}</g>`)
   c.raw(sprig(10, 156, 0.8, t.leaf) + star(30, 70, 6, t.gold) + star(312, 44, 5, t.gold) + star(322, 118, 4, t.terracotta))
