@@ -52,13 +52,15 @@
 </p>
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/titles/book-mes-certo-dark.svg"><img src="assets/editorial/titles/book-mes-certo-light.svg" alt="Mês Certo"></picture></h3>
 <p align="center">Mês Certo. A data-driven travel planning plugin: best month to go, attractions, map and itinerary.</p>
-<p align="center"><sub>PHP · WordPress · React · PHPUnit</sub></p>
+<p align="center">PHP · WordPress · React · PHPUnit</p>
 <p align="center"><a href="https://mes-certo.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/mes-certo">Showcase repository</a></p>
+<div align="center">
 <details>
 <summary>View project screenshot</summary>
 <br>
 <img src="assets/screenshots/mes-certo.webp" width="360" alt="Mês Certo showing the best months for hiking in Paraty">
 </details>
+</div>
 <br clear="all">
 
 <p>
@@ -66,13 +68,15 @@
 </p>
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/titles/book-howler-dark.svg"><img src="assets/editorial/titles/book-howler-light.svg" alt="Howler"></picture></h3>
 <p align="center">Howler. Ephemeral voice messages through single-use links, handling concurrency, tokens and AI integrations.</p>
-<p align="center"><sub>Laravel · Vue.js · TypeScript · PostgreSQL</sub></p>
+<p align="center">Laravel · Vue.js · TypeScript · PostgreSQL</p>
 <p align="center"><a href="https://howler.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/howler">Source code</a></p>
+<div align="center">
 <details>
 <summary>View project screenshot</summary>
 <br>
 <img src="assets/screenshots/howler.webp" width="360" alt="Six Howler screens, from writing the message to the envelope burning">
 </details>
+</div>
 <br clear="all">
 
 <p>
@@ -80,13 +84,15 @@
 </p>
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/titles/book-erilea-dark.svg"><img src="assets/editorial/titles/book-erilea-light.svg" alt="Erilea Map"></picture></h3>
 <p align="center">Erilea Map. An interactive fantasy map with navigation designed to avoid spoilers, cartography, rendering and automated tests.</p>
-<p align="center"><sub>Vue.js · TypeScript · Leaflet</sub></p>
+<p align="center">Vue.js · TypeScript · Leaflet</p>
 <p align="center"><a href="https://demo-erilea.aquifunciona.dev.br">Live demo</a> · <a href="https://github.com/raabesmps/erilea-map">Source code</a> · <a href="https://erilea.aquifunciona.dev.br">Devlog</a></p>
+<div align="center">
 <details>
 <summary>View project screenshot</summary>
 <br>
 <img src="assets/screenshots/erilea.webp" width="360" alt="Erilea Map on desktop, with the book selector and journey routes">
 </details>
+</div>
 <br clear="all">
 
 <p>
@@ -94,7 +100,7 @@
 </p>
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/titles/book-divino-dark.svg"><img src="assets/editorial/titles/book-divino-light.svg" alt="Divino"></picture></h3>
 <p align="center">Divino. A personal multi-agent orchestrator with scheduled runs, history, cost monitoring, fallback and human approval.</p>
-<p align="center"><sub>HTML · JavaScript</sub></p>
+<p align="center">HTML · JavaScript</p>
 <p align="center">Private project<br><sub>No public demo or repository</sub></p>
 <br clear="all">
 <!-- /editorial:bookshelf -->

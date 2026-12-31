@@ -198,12 +198,12 @@ function volume(p, index) {
     ? `<p align="center">${p.links.map(([label, url]) => `<a href="${url}">${label}</a>`).join(' · ')}</p>`
     : '<p align="center">Private project<br><sub>No public demo or repository</sub></p>'
   const screenshot = p.screenshot
-    ? `\n<details>\n<summary>View project screenshot</summary>\n<br>\n<img src="assets/screenshots/${p.id}.webp" width="360" alt="${p.screenshot}">\n</details>`
+    ? `\n<div align="center">\n<details>\n<summary>View project screenshot</summary>\n<br>\n<img src="assets/screenshots/${p.id}.webp" width="360" alt="${p.screenshot}">\n</details>\n</div>`
     : ''
   return `<p>\n${bookCover(p, index % 2 ? 'right' : 'left')}\n</p>
 <h3 align="center">${picture(base, p.name)}</h3>
 <p align="center">${p.name}. ${p.text}</p>
-<p align="center"><sub>${p.tech.join(' · ')}</sub></p>
+<p align="center">${p.tech.join(' · ')}</p>
 ${links}${screenshot}
 <br clear="all">`
 }

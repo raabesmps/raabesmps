@@ -16,6 +16,9 @@ const SHELF = 531
 /** Canvas widths. `small` and `medium` are wider than their columns, so the text always falls below the book. */
 export const CANVASES = { small: 720, medium: 1080, wide: 540 }
 const HEIGHT = 600
+/** Empty rows cut from the top of every canvas, and what each keeps: only the ribbon of Mês Certo hangs lower. */
+const TRIM = 44
+const heightOf = (id) => (id === 'mes-certo' ? 554 : 518)
 /** One file serves both themes, so the shelf uses tones that hold on white and on GitHub's dark. */
 const tones = { wood: '#84553a', woodLine: '#5e3a26', leaf: '#76955f', gold: '#c29a55' }
 
@@ -38,12 +41,16 @@ export async function cover(id) {
 async function book(id, canvas) {
   const art = await cover(id)
   const shelf = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="34">${shelfShapes(tones, 540)}</svg>`
-  return sharp({ create: { width: canvas, height: HEIGHT, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+  const whole = await sharp({ create: { width: canvas, height: HEIGHT, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([
       // shelf first, so a hanging ribbon falls in front of it; 9 is where the plank starts inside its drawing
       { input: Buffer.from(shelf), left: (canvas - 540) / 2, top: SHELF - 9 },
       { input: art, left: (canvas - 480) / 2, top: SHELF - BASE[id] },
     ])
+    .png()
+    .toBuffer()
+  return sharp(whole)
+    .extract({ left: 0, top: TRIM, width: canvas, height: heightOf(id) })
     .webp({ quality: 82, alphaQuality: 90 })
     .toFile(`assets/editorial/books/${id}-${canvas === CANVASES.small ? 'small' : canvas === CANVASES.medium ? 'medium' : 'wide'}.webp`)
 }
