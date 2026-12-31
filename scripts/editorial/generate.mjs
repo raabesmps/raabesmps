@@ -140,12 +140,13 @@ const number = (index) => String(index + 1).padStart(2, '0')
 
 /** A numbered paper slip, pinned beside an engineering note. Its paper reads on both themes. */
 function slip(index) {
-  const c = canvas(58, 78)
+  const c = canvas(40, 54)
+  c.raw('<g transform="scale(0.69)">')
   const tilt = [-2.5, 2, -1.5, 2.5, -2][index % 5]
   c.raw(`<g transform="rotate(${tilt} 29 39)"><path d="M6 8L51 7L52 70L40 66L29 72L18 66L7 71Z" fill="#f4e4c1" stroke="#a8813f" stroke-width="1.6" stroke-linejoin="round"/>`)
   c.raw(`<circle cx="29" cy="9" r="5" fill="#b0573a" stroke="#6e3322" stroke-width="1.4"/>`)
   c.text('display', number(index), 29, 44, 24, '#4a2a1c')
-  c.raw(stroke('M17 52Q24 55 29 52T41 53', '#a8813f', 1.3) + star(29, 60, 3, '#b0573a') + '</g>')
+  c.raw(stroke('M17 52Q24 55 29 52T41 53', '#a8813f', 1.3) + star(29, 60, 3, '#b0573a') + '</g></g>')
   return c.toString()
 }
 
@@ -246,7 +247,8 @@ const ampersand = (text) => text.replaceAll('&', '&amp;')
 const note = (base) => (n, index) =>
   `<p>\n<picture><img src="${base}/library/note-${number(index)}.svg" alt="" align="left"></picture>\n</p>
 <h3>${number(index)} — ${ampersand(n.title)}</h3>
-<p>${n.tech.join(' · ')}<br clear="left"></p>`
+<br clear="left">
+<p>${n.tech.join(' · ')}</p>`
 
 /** The Technical Library, as it stands in the profile README. */
 export function libraryMarkdown() {

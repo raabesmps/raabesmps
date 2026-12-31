@@ -66,7 +66,7 @@ test('the library writes the favourites and the five numbered notes as native te
   const block = readme.split('<!-- editorial:library,')[1].split('<!-- /editorial:library -->')[0]
   assert.ok(block.includes(`<p align="center">${technicalLibrary.volumes.join(' · ')}</p>`))
   technicalLibrary.notes.forEach(({ title, tech }, i) => {
-    assert.ok(block.includes(`<h3>0${i + 1} — ${title.replaceAll('&', '&amp;')}</h3>\n<p>${tech.join(' · ')}<br clear="left"></p>`), title)
+    assert.ok(block.includes(`<h3>0${i + 1} — ${title.replaceAll('&', '&amp;')}</h3>\n<br clear="left">\n<p>${tech.join(' · ')}</p>`), title)
   })
   assert.doesNotMatch(block, /<table|<details|badge/)
 })

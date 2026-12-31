@@ -121,31 +121,36 @@
 <picture><img src="assets/editorial/library/note-01.svg" alt="" align="left"></picture>
 </p>
 <h3>01 — Backend &amp; Data</h3>
-<p>Python · REST · GraphQL · PostgreSQL · MySQL · SQL Server · Redis<br clear="left"></p>
+<br clear="left">
+<p>Python · REST · GraphQL · PostgreSQL · MySQL · SQL Server · Redis</p>
 
 <p>
 <picture><img src="assets/editorial/library/note-02.svg" alt="" align="left"></picture>
 </p>
 <h3>02 — Frontend</h3>
-<p>JavaScript · Nuxt · React · Tailwind CSS<br clear="left"></p>
+<br clear="left">
+<p>JavaScript · Nuxt · React · Tailwind CSS</p>
 
 <p>
 <picture><img src="assets/editorial/library/note-03.svg" alt="" align="left"></picture>
 </p>
 <h3>03 — Architecture &amp; Messaging</h3>
-<p>DDD · SOLID · RabbitMQ · AWS SQS<br clear="left"></p>
+<br clear="left">
+<p>DDD · SOLID · RabbitMQ · AWS SQS</p>
 
 <p>
 <picture><img src="assets/editorial/library/note-04.svg" alt="" align="left"></picture>
 </p>
 <h3>04 — Infrastructure &amp; Delivery</h3>
-<p>AWS · Docker · GitLab CI/CD · GitHub Actions · Azure DevOps<br clear="left"></p>
+<br clear="left">
+<p>AWS · Docker · GitLab CI/CD · GitHub Actions · Azure DevOps</p>
 
 <p>
 <picture><img src="assets/editorial/library/note-05.svg" alt="" align="left"></picture>
 </p>
 <h3>05 — Testing &amp; Observability</h3>
-<p>PHPUnit · Vitest · Playwright · Grafana · Sentry<br clear="left"></p>
+<br clear="left">
+<p>PHPUnit · Vitest · Playwright · Grafana · Sentry</p>
 <br clear="all">
 <!-- /editorial:library -->
 
