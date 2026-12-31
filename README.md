@@ -12,8 +12,8 @@
 <a name="hello"></a>
 <h2 align="center"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/editorial/titles/hello-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/editorial/titles/hello-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/titles/hello-dark.svg"><img src="assets/editorial/titles/hello-light.svg" alt="Hello, curious human."></picture></h2>
 
-<p>I&#39;ve been developing software for nearly 10 years, working across payments, travel, social media and artificial intelligence.</p>
-<p>In my spare time, I read fantasy, write, build side projects and turn fictional maps into interactive experiences.</p>
+<p align="center">I&#39;ve been developing software for nearly 10 years, working across payments, travel, social media and artificial intelligence.</p>
+<p align="center">In my spare time, I read fantasy, write, build side projects and turn fictional maps into interactive experiences.</p>
 
 <p align="center"><em>I have a cat, an inconvenient sense of curiosity and a hard time keeping my hobbies code-free.</em></p>
 <p align="center">— Raabe<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/editorial/ornaments/flourish-dark.svg"><img src="assets/editorial/ornaments/flourish-light.svg" alt=""></picture></p>

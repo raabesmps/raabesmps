@@ -91,7 +91,7 @@ function vignette(theme) {
   const c = canvas(340, 196)
   c.image(CLEANED, 50, 0, 240, 167)
   c.raw(`<g transform="translate(0 144)">${shelfShapes(t, 340)}</g>`)
-  c.raw(sprig(6, 138, 0.8, t.leaf) + star(30, 70, 6, t.gold) + star(312, 44, 5, t.gold) + star(322, 118, 4, t.terracotta))
+  c.raw(sprig(10, 156, 0.8, t.leaf) + star(30, 70, 6, t.gold) + star(312, 44, 5, t.gold) + star(322, 118, 4, t.terracotta))
   return c.toString()
 }
 
@@ -111,10 +111,13 @@ function marker(id, value, theme, narrow) {
     stroke('M178 114v30M173 114l-4 29M183 114l4 29', t.terracotta, 2.4),
     `<circle cx="178" cy="112" r="6" fill="${t.gold}"/>`,
   ].join('')
-  const c = narrow ? canvas(260, 190) : canvas(196, 262)
-  c.raw(narrow ? '<g transform="translate(61 2) scale(0.72)">' : '<g>')
+  // wider than half of any column below the breakpoint, so the three always stack
+  const c = narrow ? canvas(460, 304) : canvas(196, 262)
+  c.raw(narrow ? '<g transform="translate(117 2) scale(1.15)">' : '<g>')
   c.raw(drawing)
-  c.text('display', value, 86, 130, 48, m.ink)
+  // one size for the three, set by the widest result
+  const size = Math.min(48, ...metrics.map((x) => Math.floor((112 / measure('display', x.value, 100)) * 100)))
+  c.text('display', value, 86, 130, size, m.ink)
   c.raw('</g>')
   return c.toString()
 }
@@ -156,7 +159,7 @@ ${opening.links.map(([label, url]) => `<a href="${url}">${label}</a>`).join(' &n
 
 ${heading(base, byId.hello)}
 
-${opening.paragraphs.map((p) => `<p>${escapeText(p)}</p>`).join('\n')}
+${opening.paragraphs.map((p) => `<p align="center">${escapeText(p)}</p>`).join('\n')}
 
 <p align="center"><em>${opening.note}</em></p>
 <p align="center">${opening.signature}<br>${themed(`${base}/ornaments/flourish`, '')}</p>
