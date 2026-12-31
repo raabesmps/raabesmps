@@ -119,3 +119,12 @@ test('generation is deterministic and the committed components are current', () 
   execFileSync(process.execPath, ['scripts/generate-assets.mjs'])
   assert.deepEqual(read(), committed)
 })
+
+test('the Portuguese version signs the presentation and names the favourite volumes like the English one', () => {
+  const [english, portuguese] = readme.split('## Versão em português')
+  assert.match(english, /— Raabe/)
+  assert.match(portuguese, /envolva código\.\s+— Raabe\s+### Impacto/)
+  assert.match(english, /Favorite volumes/)
+  assert.match(portuguese, /\*\*Volumes favoritos:\*\* PHP, Laravel, Vue\.js, TypeScript/)
+  assert.match(portuguese, /Vamos construir algo interessante\./)
+})

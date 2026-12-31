@@ -195,6 +195,8 @@ Nas horas vagas, leio fantasia, escrevo, crio projetos autorais e transformo map
 
 Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby que não envolva código.
 
+— Raabe
+
 ### Impacto profissional
 
 - **70%** das novas compras via PIX e boleto.
@@ -210,7 +212,7 @@ Tenho um gato, uma curiosidade inconveniente e certa dificuldade em ter um hobby
 
 ### Biblioteca técnica
 
-- **Tecnologias principais:** PHP, Laravel, Vue.js, TypeScript
+- **Volumes favoritos:** PHP, Laravel, Vue.js, TypeScript
 - **Backend e dados:** Python, REST, GraphQL, PostgreSQL, MySQL, SQL Server, Redis
 - **Frontend:** JavaScript, Nuxt, React, Tailwind CSS
 - **Arquitetura e mensageria:** DDD, SOLID, RabbitMQ, Amazon SQS
