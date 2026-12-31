@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 import { titles } from '../scripts/data.mjs'
-import { build } from '../scripts/editorial/generate.mjs'
+import { balance, build } from '../scripts/editorial/generate.mjs'
 import { families } from '../scripts/editorial/type.mjs'
 import { editorial } from '../scripts/tokens.mjs'
 import { MAX_ASSET } from '../scripts/validate-readme.mjs'
@@ -64,4 +64,12 @@ test('editorial: every font is pinned, licensed under the OFL and credited', () 
     assert.ok(credits.includes(`\`${name}\` ${devDependencies[name]}`), `${name} is not credited`)
   }
   for (const { package: name } of Object.values(families)) assert.ok(devDependencies[name], name)
+})
+
+test('editorial: narrow titles fit and leave no word alone', () => {
+  for (const { text } of titles) {
+    const lines = balance(text, 34, 290)
+    assert.ok(lines.length <= 2 && lines.join(' ') === text, text)
+    if (lines.length === 2) assert.ok(lines[1].includes(' ') || lines[1].length > 4, lines.join(' / '))
+  }
 })

@@ -4,7 +4,7 @@ import { dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { titles } from '../data.mjs'
 import { editorial } from '../tokens.mjs'
-import { canvas, measure, sprig, star, wrap } from './type.mjs'
+import { canvas, measure, sprig, star } from './type.mjs'
 
 /** Widths at which a picture swaps to the narrow drawing. */
 export const NARROW = 600
@@ -15,10 +15,19 @@ const stroke = (d, colour, width = 1.8) => `<path d="${d}" fill="none" stroke="$
 const underline = (t, cx, y, half) =>
   stroke(`M${cx - half} ${y}Q${cx - half * 0.42} ${y + 7} ${cx - 10} ${y}M${cx + 10} ${y}Q${cx + half * 0.5} ${y - 6} ${cx + half} ${y + 2}`, t.gold) + star(cx, y, 7, t.terracotta)
 
+/** Two lines of similar length, so no word is left alone on the second one. */
+export function balance(text, size, limit) {
+  if (measure('display', text, size) <= limit) return [text]
+  const words = text.split(' ')
+  const splits = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')])
+  const widest = (lines) => Math.max(...lines.map((line) => measure('display', line, size)))
+  return splits.reduce((best, lines) => (widest(lines) < widest(best) ? lines : best))
+}
+
 function title(text, theme, narrow) {
   const t = editorial[theme]
   if (narrow) {
-    const lines = wrap('display', text, 290, 34)
+    const lines = balance(text, 34, 290)
     const height = lines.length * 42 + 40
     const c = canvas(340, height)
     c.pressed(lines.map((line, i) => [line, 170, 36 + i * 42]), 34, t.heading, t.speckle)
