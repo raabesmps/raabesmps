@@ -182,7 +182,7 @@ function changed(before, after, region, width, height) {
   return { left, top, width: right - left + 1, height: bottom - top + 1 }
 }
 
-async function animate({ base, first, seconds, quality, alpha, regions, draw }) {
+export async function animate({ base, first, seconds, quality, alpha, regions, draw }) {
   const { width, height } = base
   const state = Buffer.from(base.data)
   const frames = [{ box: { left: 0, top: 0, width, height }, stream: bitstream(first), duration: TICK }]
@@ -213,7 +213,7 @@ async function animate({ base, first, seconds, quality, alpha, regions, draw }) 
 
 // ---------------------------------------------------------------- the five scenes
 
-async function read(input) {
+export async function read(input) {
   const { data, info } = await sharp(input).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   return { data, width: info.width, height: info.height }
 }

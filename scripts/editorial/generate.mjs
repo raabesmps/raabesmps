@@ -102,8 +102,11 @@ function vignette(theme) {
 const MARKER_WIDTH = 80
 const INDENT = 150
 
+/** Tassel and bead at the end of a marker's cord. */
+const hanging = (t) => `${stroke('M178 114v30M173 114l-4 29M183 114l4 29', t.terracotta, 2.4)}<circle cx="178" cy="112" r="6" fill="${t.gold}"/>`
+
 /** A bookmark carrying only the number; the full result is the native caption beside it. */
-function marker(id, value, theme, compact) {
+export function marker(id, value, theme, compact, swing) {
   const m = markers[theme]
   const t = editorial[theme]
   const shape = 'M14 34Q14 28 20 28L150 27Q157 27 157 34L158 250L86 222L13 251Z'
@@ -114,9 +117,10 @@ function marker(id, value, theme, compact) {
     star(46, 74, 5, m.gold) + star(127, 84, 7, m.gold) + star(116, 66, 3, m.gold),
     stroke('M50 148Q70 154 86 148T122 149', m.gold, 1.6),
     sprig(63, 188, 0.9, m.gold),
-    stroke('M86 52C88 16 118 2 148 12C178 22 178 66 178 112', t.terracotta, 3),
-    stroke('M178 114v30M173 114l-4 29M183 114l4 29', t.terracotta, 2.4),
-    `<circle cx="178" cy="112" r="6" fill="${t.gold}"/>`,
+    // the cord: a loop through the hole and the part that hangs, which the motion lot swings from the top
+    ...(swing
+      ? [stroke('M86 52C88 16 118 2 148 12', t.terracotta, 3), swing(stroke('M148 12C178 22 178 66 178 112', t.terracotta, 3) + hanging(t))]
+      : [stroke('M86 52C88 16 118 2 148 12C178 22 178 66 178 112', t.terracotta, 3), hanging(t)]),
   ].join('')
   // on wide columns, empty space at the left brings the marker and its caption towards the centre
   const indent = compact ? 0 : INDENT
