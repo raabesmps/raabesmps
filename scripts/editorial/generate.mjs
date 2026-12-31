@@ -148,8 +148,8 @@ const themed = (path, alt, attributes = '') => picture(path, alt, attributes)
 const markerTag = (base, id) =>
   `<picture><source media="(prefers-color-scheme: dark) and (max-width: ${COLUMN}px)" srcset="${base}/markers/${id}-dark-compact.svg"><source media="(max-width: ${COLUMN}px)" srcset="${base}/markers/${id}-light-compact.svg"><source media="(prefers-color-scheme: dark)" srcset="${base}/markers/${id}-dark.svg"><img src="${base}/markers/${id}-light.svg" alt="" align="left"></picture>`
 const caption = (m) => `<b>${m.value}</b> ${m.text}`
-/** One marker floated beside its caption; the break above the words centres them on it. */
-const row = (base, m) => `<p>\n${markerTag(base, m.id)}\n<br>\n${caption(m)}<br clear="left">\n</p>`
+/** One marker floated beside its caption; the two breaks above the words lower them to its middle. */
+const row = (base, m) => `<p>\n${markerTag(base, m.id)}\n<br><br>\n${caption(m)}<br clear="left">\n</p>`
 const escapeText = (text) => text.replaceAll("'", '&#39;')
 
 /** Banner to Professional impact, as it stands in the profile README. */
