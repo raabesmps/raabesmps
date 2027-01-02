@@ -70,3 +70,20 @@ test('the WebP candidates also play once within five seconds', async () => {
     assert.ok(delay.reduce((a, b) => a + b, 0) <= 5000, id)
   }
 })
+
+test('the WebP candidates end on the committed cover', async () => {
+  for (const { id } of projects) {
+    const path = `${CANDIDATES}/${id}-wide.webp`
+    const { pages, pageHeight, width } = await sharp(path, { animated: true }).metadata()
+    const data = await sharp(path, { animated: true }).ensureAlpha().raw().toBuffer()
+    const page = width * pageHeight * 4
+    let changed = 0
+    for (let i = 0; i < page; i += 4) {
+      let off = 0
+      for (let c = 0; c < 3; c++) off += Math.abs(data[i + c] * data[i + 3] - data[(pages - 1) * page + i + c] * data[(pages - 1) * page + i + 3]) / 255
+      if (off > 60) changed++
+    }
+    // only stray pixels of the lossy re-encoding
+    assert.ok(changed < 40, `${id}: ${changed}`)
+  }
+})

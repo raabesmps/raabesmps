@@ -60,7 +60,7 @@ Página de homologação, fora do perfil. Cada animação toca uma vez; recarreg
 | SVG + CSS, capa original embutida | 540×554 | 4.6 s | 102 KB / 68 KB | agulha recortada da própria arte, sobre o mostrador reconstruído |
 
 <details>
-<summary>Demonstração em repetição, arte estática e candidato em WebP (135 KB)</summary>
+<summary>Demonstração em repetição, arte estática e candidato em WebP (137 KB)</summary>
 
 <p><img src="motion/cover-mes-certo.gif" alt="Recording of mes-certo" width="380"></p>
 <p><img src="../../assets/editorial/books/mes-certo-wide.webp" alt="Static mes-certo" width="380"></p>

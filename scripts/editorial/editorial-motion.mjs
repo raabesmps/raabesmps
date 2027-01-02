@@ -268,7 +268,8 @@ async function webpCandidate(id) {
   return animate({
     base: scene.base,
     first: readFileSync(still(id, 'wide')),
-    seconds: coverScenes[id].seconds,
+    // two more ticks, so the last frame is drawn after every part has gone
+    seconds: coverScenes[id].seconds + 0.2,
     quality: 82,
     alpha: true,
     regions: regions[id].map(([x, y, w, h]) => ({ x, y, w, h })),
